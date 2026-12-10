@@ -508,6 +508,44 @@ box-shadow:0 10px 16px rgba(0,0,0,.65),0 2px 0 #2a2e38,inset 0 3px 4px rgba(255,
 .fnote{font-size:19px;line-height:1.5;color:#c9d8f5;margin:6px 0}
 .lb div{font-size:21px}
 </style>
+<style>
+.gin{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.gtop{margin-bottom:6px}
+.gx{width:40px;height:40px;font-size:26px}
+.gh{font-size:14px;letter-spacing:.1em}
+.gt{font-size:clamp(22px,6.2vw,28px);margin:2px 0}
+.gd{font-size:17px;line-height:1.35}
+.timer{margin:8px 0 4px}
+.target{font-size:16px;margin:4px 0 0;display:flex;align-items:baseline;justify-content:center;gap:10px}
+.target .tgs{font:700 17px var(--body);color:var(--muted)}
+.target .tgv{font-size:clamp(28px,8.5vw,36px);display:inline}
+.bar{height:105px;margin:0}.bar svg{height:105px}
+.big{font-size:clamp(30px,9vw,38px);margin:0}
+.plates{gap:8px;margin-top:6px}
+.pl{width:78px;height:78px}.pl small{top:11px;font-size:13px}.pl b{bottom:11px;font-size:23px}
+.msg{min-height:20px;font-size:17px;margin-top:2px}
+.sim-st{font-size:clamp(20px,5.6vw,25px);min-height:32px;margin:6px 0 2px}
+.simg{max-width:300px;gap:10px;margin:6px auto}
+.sp{border-radius:20px}
+.pc{aspect-ratio:auto;height:240px;height:min(26dvh,250px)}
+.pc .pn{font-size:16px;padding-top:18px}
+.res{padding:12px 14px;font-size:17px;margin-top:8px;line-height:1.4}.res .vd{font-size:22px;margin-bottom:2px}
+#rmap{height:130px}.mpl{font-size:14px}.mpl.g{font-size:15px}
+.runc{margin-top:8px}
+.jb{padding:14px;font-size:19px}
+.rtot{font-size:clamp(40px,12vw,54px);margin-top:6px}
+.sh3{margin:10px 0 2px;font-size:20px}
+.fnote{font-size:16px;margin:2px 0}
+.tbl{font-size:16px;margin:4px 0}.tbl td{padding:6px 3px}
+.gfoot{margin-top:8px}
+.mut{font-size:17px!important;margin-top:4px}
+.box{padding:20px 18px}.box h3{font-size:22px}.gift{font-size:24px;margin:4px 0}.box p.s{font-size:16px;margin-top:4px}
+form{gap:6px;margin-top:8px}.inp{padding:10px 12px;font-size:18px}.agree{font-size:14px;margin-top:6px}
+.box .orb{margin-bottom:4px;height:44px}
+.chal,.rnd{font-size:16px;padding:8px 12px;margin-top:8px}
+.fld{margin-top:10px;font-size:17px}
+.scg{gap:10px;margin-top:10px}
+</style>
 <div id="gbox" role="dialog" aria-modal="true" aria-label="Новорічний челендж"></div>
 <script>
 (function(){
@@ -560,7 +598,7 @@ function at(fn,ms){timers.push(setTimeout(fn,ms))}
 function intro(){
  clr();
  var c=challenge?'<div class="chal"><b>'+esc(challenge.name)+'</b> кидає тобі виклик: <b>'+challenge.s+' балів</b>. Переможеш?</div>':'';
- screen(0,'Новорічний челендж','Скільки балів ти набереш?','Грай, набирай бали й порівнюй їх із другом. Чим швидше й точніше, тим більше балів.',
+ screen(0,'Новорічний челендж','Скільки балів ти набереш?','Грай, набирай бали й порівнюй їх із другом.',
   rndBadge()+c+'<label class="fld" for="gName">Введи ім\'я для реєстрації в грі<input id="gName" maxlength="24" autocomplete="given-name" value="'+esc(G.name)+'"></label>','<button class="btn" id="go" type="button" style="width:100%">Почати</button>');
  var go=function(){var v=$('#gName').value.trim();if(!v){toast("Напиши ім'я, щоб друг побачив, хто кинув виклик");$('#gName').focus();return}G.name=v;G.res=[];markStart();ex1()};
  $('#go').onclick=go;$('#gName').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
@@ -573,7 +611,7 @@ function ex1(){
  var T=[rnd(550,800),rnd(850,1050),rnd(1100,1350)];
  var PL=[25,50,100,150,200,250],COL={25:'#8fd3ff',50:'#7fe0b0',100:'#ffd36b',150:'#ff9d6b',200:'#ff6b8a',250:'#b58cff'};
  var LIMIT=40,round=0,tot=0,solved=0,overs=0,over=false,st=[],t0=Date.now();
- screen(1,'Вправа 1/4','Штанга',tr('рахунок і увагу','Збери на штанзі рівно потрібну вагу з млинців. Натискай на млинець, щоб додати його. На три штанги є 40 секунд.'),
+ screen(1,'Вправа 1/4','Штанга',tr('рахунок','Збери потрібну вагу млинцями. 40 секунд на три штанги.'),
   '<div class="timer"><i id="tbar"></i></div><div class="target" id="tg"></div><div class="bar" id="bar"></div><div class="big" id="tt">0 кг</div><div class="plates">'+PL.map(function(v){return '<button class="pl" data-v="'+v+'" type="button" style="--c:'+COL[v]+'"><small>кг</small><b>'+fmt(v/10)+'</b></button>'}).join('')+'</div><div class="msg" id="mg"></div>',
   '<button class="btn ghost" id="rst" type="button">Скинути</button>');
  function bar(){
@@ -582,7 +620,7 @@ function ex1(){
    o+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="4" fill="url(#pg)" stroke="#000" stroke-width="1"/><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="4" fill="url(#ps)"/><rect x="'+(x0+w/2-1.5)+'" y="'+(y0+4)+'" width="3" height="'+(h-8)+'" rx="1.5" fill="'+COL[v]+'" opacity=".9"/><rect x="'+(x0+1.5)+'" y="'+(y0+3)+'" width="2" height="'+(h-6)+'" rx="1" fill="#fff" opacity=".22"/>';x+=dir*(w+1)});return o}
   var knurl='';for(var k=0;k<14;k++){knurl+='<rect x="'+(30+k*5)+'" y="72" width="1.2" height="6" fill="#0b0e14" opacity=".35"/><rect x="'+(300+k*5)+'" y="72" width="1.2" height="6" fill="#0b0e14" opacity=".35"/>'}
   $('#bar').innerHTML='<svg viewBox="0 0 400 150" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f5c"/><stop offset=".18" stop-color="#1c1f26"/><stop offset=".8" stop-color="#050608"/><stop offset="1" stop-color="#14161b"/></linearGradient><linearGradient id="ps" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><linearGradient id="pm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".35" stop-color="#aab3c2"/><stop offset=".7" stop-color="#5b6677"/><stop offset="1" stop-color="#2a303c"/></linearGradient></defs><ellipse cx="200" cy="140" rx="160" ry="6" fill="#000" opacity=".45"/><rect x="6" y="71" width="388" height="8" rx="4" fill="url(#pm)"/>'+knurl+'<rect x="2" y="66" width="20" height="18" rx="3" fill="url(#pm)"/><rect x="378" y="66" width="20" height="18" rx="3" fill="url(#pm)"/><rect x="172" y="68" width="56" height="14" rx="2" fill="url(#pm)"/><rect x="162" y="60" width="10" height="30" rx="3" fill="url(#pm)"/><rect x="228" y="60" width="10" height="30" rx="3" fill="url(#pm)"/>'+side(-1)+side(1)+'</svg>'}
- function paint(){$('#tg').innerHTML='Штанга '+(round+1)+' з 3<span class="tgv">Збери '+fmt(T[round]/10)+' кг</span>';$('#tt').textContent=fmt(tot/10)+' з '+fmt(T[round]/10)+' кг';bar()}
+ function paint(){$('#tg').innerHTML='<span class="tgs">'+(round+1)+'/3</span><span class="tgv">Збери '+fmt(T[round]/10)+' кг</span>';$('#tt').textContent=fmt(tot/10)+' з '+fmt(T[round]/10)+' кг';bar()}
  paint();
  var iv=setInterval(function(){var el=(Date.now()-t0)/1000;$('#tbar').style.width=Math.max(0,100-el/LIMIT*100)+'%';if(el>=LIMIT)finish()},80);timers.push(iv);
  [].forEach.call(document.querySelectorAll('.pl'),function(b){b.onclick=function(){
@@ -607,7 +645,7 @@ function ex2(){
  clr();
  var PADS=[{c:'#2E8BFF',s:'<circle cx="32" cy="32" r="19"/>'},{c:'#F3C34F',s:'<rect x="14" y="14" width="36" height="36" rx="5"/>'},{c:'#34E3A0',s:'<path d="M32 11 55 51H9z"/>'},{c:'#FF6B9D',s:'<path d="M32 9l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 26l16-2z"/>'}];
  var LENS=[3,4,5],ri=0,solved=0,mist=0,tin=0,seq=[],pos=0,phase='show',att=0,tIn=0;
- screen(2,'Вправа 2/4','Повтори послідовність',tr('пам\'ять','Дивись, у якому порядку загоряються фігури, а потім натисни їх так само. Три раунди, щоразу довше. На кожен раунд є дві спроби.'),
+ screen(2,'Вправа 2/4','Повтори послідовність',tr('пам\'ять','Повтори порядок, у якому загоряються фігури.'),
   '<div class="sim-st" id="ss"></div><div class="simg" id="sg">'+PADS.map(function(p,i){return '<button type="button" class="sp" data-i="'+i+'" style="--c:'+p.c+'" disabled aria-label="Фігура '+(i+1)+'"><svg viewBox="0 0 64 64" aria-hidden="true">'+p.s+'</svg></button>'}).join('')+'</div><div class="mut" id="mg" style="font-size:20px"></div>');
  var pads=[].slice.call(document.querySelectorAll('.sp'));
  function setPads(on){pads.forEach(function(b){b.disabled=!on})}
@@ -652,7 +690,7 @@ function ex3(){
  var N=3,i=0,ok=0,sumFrac=0,LIM=9000;
  function round(){
   var q=Q[i],pair=shuffle([q.ok,q.bad]);
-  screen(3,'Вправа 3/4 · питання '+(i+1)+' з 3','Обери, хто на фото '+q.who,tr('увагу','Натисни на фото людини, яка працює в нашому залі саме так. Після відповіді побачиш, хто є хто.'),
+  screen(3,'Вправа 3/4 · питання '+(i+1)+' з 3','Обери, хто на фото '+q.who,'',
    '<div class="timer"><i id="tbar"></i></div><div class="pair" id="pair">'+pair.map(function(p,k){return '<button type="button" class="pc" data-k="'+k+'"><img src="'+p.img+'" alt="Фото людини з команди залу"><span class="pn">'+p.name+' · '+p.role.toLowerCase()+'</span></button>'}).join('')+'</div><div id="res"></div>','');
   var t0=Date.now(),done=false;
   var iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)answer(-1)},50);timers.push(iv);
@@ -696,7 +734,7 @@ function loadLeaflet(cb){
 }
 function ex4(){
  clr();
- screen(4,'Вправа 4/4','Біг містом',tr('реакцію','Біжи справжніми вулицями Луцька до Physio Planet Club. Тапай по екрану або на кнопку, щоб перестрибувати перешкоди. Чим менше спотикань, тим швидше біжиш.'),
+ screen(4,'Вправа 4/4','Біг містом',tr('реакцію','Тапай, щоб перестрибувати перешкоди.'),
   '<div class="mm"><div id="rmap"><div class="mpf">Завантажуємо карту...</div></div></div><canvas id="rc" class="runc" width="960" height="520" aria-label="Гра: спортсмен біжить містом"></canvas><div class="mut" id="rs" style="font-size:20px">Тапни по полю, щоб побігти</div>',
   '<button class="btn jb" id="jb" type="button">Стрибок</button>');
  var cv=$('#rc'),W=480,H=260,GY=206,PX=96,N=8,FIN=3700,TMIN=10,TMAX=16;
@@ -869,7 +907,7 @@ function fin(){
  if(challenge){var win=G.total>challenge.s,tie=G.total===challenge.s;
   vs='<div class="vs"><div class="'+(win?'w':'')+'"><b>'+G.total+'</b><span>'+esc(G.name)+'</span></div><em>VS</em><div class="'+(!win&&!tie?'w':'')+'"><b>'+challenge.s+'</b><span>'+esc(challenge.name)+'</span></div></div><div class="verdict" style="color:'+(win?'var(--ok)':tie?'var(--cyan)':'#ffb02e')+'">'+(win?'Є перемога! '+esc(challenge.name)+' побачить твій результат. Зареєструйся в грі, коли забиратимеш подарунок, і твої бали додадуться їй, а вона отримає ще одну спробу.':tie?'Нічия! Зіграй ще раз, щоб вирватись уперед.':'Трохи не вистачило. Ще можна випередити. Зареєструйся в грі, коли забиратимеш подарунок, і твої бали додадуться '+esc(challenge.name)+'.')+'</div>'}
  var body='<div class="rtot">'+G.total+' <small>з '+MAXPTS+' балів</small></div>'+vs+
-  '<h3 class="sh3">Як рахувались бали</h3><p class="fnote">За кожну вправу: до 70 балів за правильність, до 30 за швидкість і 10 бонусних за гру без помилок. Максимум за всю гру: '+MAXPTS+'.</p><table class="tbl"><thead><tr><th>Вправа</th><th>Вірно</th><th>Швидк.</th><th>Бонус</th><th>Разом</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  '<h3 class="sh3">Як рахувались бали</h3><p class="fnote">До 70 за правильність, до 30 за швидкість, 10 бонус. Максимум '+MAXPTS+'.</p><table class="tbl"><thead><tr><th>Вправа</th><th>Вірно</th><th>Швидк.</th><th>Бонус</th><th>Разом</th></tr></thead><tbody>'+rows+'</tbody></table>';
  screen(4,'Фініш','Вітаємо, ти набрав '+balls(G.total),'',body,
   '<button class="btn" id="toScratch" type="button" style="width:100%">Обрати подарунок</button>',true);
  $('#toScratch').onclick=scratch;
