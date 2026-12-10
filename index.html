@@ -600,6 +600,10 @@ form{gap:6px;margin-top:8px}.inp{padding:10px 12px;font-size:18px}.agree{font-si
 .chal,.rnd{font-size:16px;padding:8px 12px;margin-top:8px}
 .fld{margin-top:10px;font-size:17px}
 .scg{gap:10px;margin-top:10px}
+
+/* всі кути чіткі */
+*,*::before,*::after{border-radius:0!important}
+.pl,.pl::before,.pl::after{border-radius:50%!important}
 </style>
 <div id="gbox" role="dialog" aria-modal="true" aria-label="Новорічний челендж"></div>
 <script>
@@ -826,15 +830,15 @@ function ex4(){
  function label(s,x,yy){c.font='700 21px Onest,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(16,15,11,.9)';c.strokeText(s,x,yy||GY-86);c.fillStyle='#ffffff';c.fillText(s,x,yy||GY-86)}
  function st1(){c.fillStyle='rgba(214,190,136,.22)';c.strokeStyle='rgba(236,219,178,.6)';c.lineWidth=1.5}
  var IM=['img/cinema.jpg','img/stadium.jpg','img/faculty.jpg'].map(function(u){var m=new Image();m.src=u;return m});
- function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ function rr(x,y,w,h,r){r=0;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
  function card(im,cx,lab){
-  if(cx<-120||cx>W+120)return;
-  var w=116,h=70,x=cx-w/2,y=84;
-  c.save();rr(x,y,w,h,12);c.clip();
+  var w=310,h=150,x=cx-w/2,y=GY-h;
+  if(x>W+10||x+w<-10)return;
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
   if(im.complete&&im.naturalWidth){var r=Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*r,dh=im.naturalHeight*r;c.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}else{c.fillStyle='#1a1608';c.fillRect(x,y,w,h)}
-  c.restore();c.strokeStyle='#f3c34f';c.lineWidth=2.5;rr(x,y,w,h,12);c.stroke();
-  c.strokeStyle='rgba(243,195,79,.55)';c.lineWidth=2;c.beginPath();c.moveTo(cx,y+h);c.lineTo(cx,GY);c.stroke();
-  label(lab,cx,y-9)}
+  var g=c.createLinearGradient(0,y,0,y+46);g.addColorStop(0,'rgba(5,5,8,.9)');g.addColorStop(1,'rgba(5,5,8,0)');c.fillStyle=g;c.fillRect(x,y,w,46);
+  c.restore();c.strokeStyle='#f3c34f';c.lineWidth=2.5;c.strokeRect(x,y,w,h);
+  c.font='800 20px Onest,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(3,5,10,.9)';c.strokeText(lab,cx,y+27);c.fillStyle='#fff';c.fillText(lab,cx,y+27)}
  function cinema(cx){card(IM[0],cx,'Кінотеатр «Промінь»')}
  function stadium(cx){card(IM[1],cx,'Стадіон «Авангард»')}
  function faculty(cx){card(IM[2],cx,'Істор. факультет')}
