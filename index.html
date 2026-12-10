@@ -604,6 +604,7 @@ form{gap:6px;margin-top:8px}.inp{padding:10px 12px;font-size:18px}.agree{font-si
 /* всі кути чіткі */
 *,*::before,*::after{border-radius:0!important}
 .pl,.pl::before,.pl::after{border-radius:50%!important}
+.gfoot #next{margin-left:auto}
 </style>
 <div id="gbox" role="dialog" aria-modal="true" aria-label="Новорічний челендж"></div>
 <script>
@@ -703,10 +704,10 @@ function ex1(){
 function ex2(){
  clr();
  var DB='<svg viewBox="0 0 64 32" aria-hidden="true"><rect x="2" y="9" width="7" height="14" rx="2"/><rect x="9" y="5" width="7" height="22" rx="2"/><rect x="16" y="14" width="32" height="4" rx="1.5"/><rect x="48" y="5" width="7" height="22" rx="2"/><rect x="55" y="9" width="7" height="14" rx="2"/></svg>';
- var DEC=['#2E8BFF','#e9edf5','#FF6B9D'],TOTAL=14,GOLD=10;
+ var DEC=['#f3c34f','#2E8BFF','#FF6B9D'],TOTAL=14,GOLD=10;
  var seq=[];for(var k=0;k<TOTAL;k++)seq.push(k<GOLD?1:0);seq=shuffle(seq);if(!seq[0]){var j=seq.indexOf(1);seq[j]=0;seq[0]=1}
  var i=0,caught=0,mist=0,missed=0,sumF=0,cur=null;
- screen(2,'Вправа 2/4','Злови золоту гантельку','',
+ screen(2,'Вправа 2/4','Злови зелену гантельку','Натискай лише на зелену гантельку. Інший колір - помилка.',
   '<div class="timer"><i id="tbar" style="width:0"></i></div><div class="sim-st" id="ss"></div><div class="cf" id="cf"><button class="btn cfs" id="cfs" type="button">Тапни, щоб почати</button></div><div class="mut" id="mg" style="font-size:20px"></div>');
  function stat(){$('#ss').innerHTML='Спіймано: <b style="color:var(--cyan)">'+caught+'</b> з '+GOLD+(mist?' · помилок: '+mist:'')}
  function later(){i++;stat();$('#tbar').style.width=(i/TOTAL*100)+'%';var t=setTimeout(spawn,230+Math.random()*260);timers.push(t)}
@@ -716,7 +717,7 @@ function ex2(){
   var gold=seq[i],life=Math.round(1200-i*48),w=f.clientWidth,h=f.clientHeight,bw=84,bh=48;
   var x=Math.random()*(w-bw-8)+4,y=Math.random()*(h-bh-8)+4;
   var b=document.createElement('button');b.type='button';b.className='cd';
-  b.style.cssText='left:'+x+'px;top:'+y+'px;--c:'+(gold?'#f3c34f':DEC[i%3]);b.innerHTML=DB;b.setAttribute('aria-label','Гантелька');
+  b.style.cssText='left:'+x+'px;top:'+y+'px;--c:'+(gold?'#34E3A0':DEC[i%3]);b.innerHTML=DB;b.setAttribute('aria-label','Гантелька');
   f.appendChild(b);
   var me={b:b,gold:gold,t:Date.now(),life:life,done:false};cur=me;
   b.addEventListener('pointerdown',function(e){e.preventDefault();hit(me)});
@@ -749,14 +750,14 @@ function ex3(){
  var N=3,i=0,ok=0,sumFrac=0,LIM=9000;
  function round(){
   var q=Q[i],pair=shuffle([q.ok,q.bad]);
-  screen(3,'Вправа 3/4 · питання '+(i+1)+' з 3','Обери, хто на фото '+q.who,'',
+  screen(3,'Вправа 3/4 · питання '+(i+1)+' з 3','Обери, хто на фото '+q.who,'Якщо ти ходиш до нас, швидко справишся. Якщо ні, спробуй інтуїцію.',
    '<div class="timer"><i id="tbar"></i></div><div class="pair" id="pair">'+pair.map(function(p,k){return '<button type="button" class="pc" data-k="'+k+'"><img src="'+p.img+'" alt="Фото людини з команди залу"><span class="pn">'+p.name+' · '+p.role.toLowerCase()+'</span></button>'}).join('')+'</div><div id="res"></div>','');
   var t0=Date.now(),done=false;
   var iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)answer(-1)},50);timers.push(iv);
   var cards=[].slice.call(document.querySelectorAll('.pc'));
   cards.forEach(function(b){b.onclick=function(){answer(+b.dataset.k)}});
   function answer(k){
-   if(done)return;done=true;clearInterval(iv);
+   if(done)return;done=true;clearInterval(iv);var gd=document.querySelector('.gd');if(gd)gd.style.display='none';
    var el=Date.now()-t0,good=k>=0&&pair[k]===q.ok;
    if(good){ok++;sumFrac+=Math.max(0,1-el/LIM)}
    cards.forEach(function(b,n){b.classList.add('rev');b.disabled=true;if(pair[n]===q.ok)b.classList.add('ok');else{if(n===k)b.classList.add('bad');else b.classList.add('dim')}});
