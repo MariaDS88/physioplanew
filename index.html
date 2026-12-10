@@ -101,15 +101,13 @@ section{position:relative;padding:76px 20px}
 .rank .lbn{font-size:19px}
 </style>
 <section class="how" id="how"><div class="wrap">
-<div class="eyebrow">Як проходить гра</div>
-<h2>Чотири вправи, кілька хвилин</h2>
+<div class="eyebrow">Як це працює</div>
+<h2>Грай, набирай бали, порівнюй із другом</h2>
 <div class="hgrid">
-<div class="hc"><i>1</i><b>Штанга</b><em>Тренує рахунок і увагу</em><p>Збери на штанзі рівно потрібну вагу з млинців. Натискай на млинець, щоб додати його. Три штанги, 40 секунд.</p></div>
-<div class="hc"><i>2</i><b>Послідовність</b><em>Тренує пам'ять</em><p>Фігури загоряються в певному порядку. Запам'ятай і повтори так само. Три раунди, щоразу довше.</p></div>
-<div class="hc"><i>3</i><b>Хто є хто</b><em>Тренує увагу</em><p>Три питання: хто на фото тренер, масажист і реабілітолог. На кожне питання по два фото, обираєш одне.</p></div>
-<div class="hc"><i>4</i><b>Біг містом</b><em>Тренує реакцію</em><p>Біжи справжніми вулицями Луцька до Physio Planet Club і перестрибуй перешкоди тапом по екрану.</p></div>
+<div class="hc"><i>1</i><b>Грай</b><p>Пройди короткі вправи й набери бали. Чим швидше й точніше, тим більше.</p></div>
+<div class="hc"><i>2</i><b>Отримай подарунок</b><p>Після гри обери свій подарунок і потрапи в рейтинг тижня.</p></div>
+<div class="hc"><i>3</i><b>Порівняй із другом</b><p>Надішли другу своє посилання. Він побачить твій результат поруч зі своїм.</p></div>
 </div>
-<p class="ps">За кожну вправу ти отримуєш бали за правильність, за швидкість і бонус за гру без помилок. Максимум за всю гру: 430 балів.</p>
 </div></section>
 <section class="rank" id="rating"><div class="wrap">
 <div class="eyebrow">Рейтинг</div>
@@ -562,8 +560,8 @@ function at(fn,ms){timers.push(setTimeout(fn,ms))}
 function intro(){
  clr();
  var c=challenge?'<div class="chal"><b>'+esc(challenge.name)+'</b> кидає тобі виклик: <b>'+challenge.s+' балів</b>. Переможеш?</div>':'';
- screen(0,'Новорічний челендж','Скільки балів ти набереш?','Чотири короткі вправи тренують пам\'ять, увагу і реакцію. Чим швидше й точніше, тим більше балів.',
-  rndBadge()+c+'<ol class="how4"><li><b>Штанга.</b> Збери потрібну вагу. Тренує рахунок і увагу.</li><li><b>Послідовність.</b> Повтори порядок фігур. Тренує пам\'ять.</li><li><b>Хто є хто.</b> Вгадай людей з команди. Тренує увагу.</li><li><b>Біг містом.</b> Перестрибуй перешкоди. Тренує реакцію.</li></ol><p class="fnote">Бали за правильність, швидкість і гру без помилок. Максимум 430.</p><label class="fld" for="gName">Як тебе звати?<input id="gName" maxlength="24" autocomplete="given-name" value="'+esc(G.name)+'"></label>','<button class="btn" id="go" type="button" style="width:100%">Почати</button>');
+ screen(0,'Новорічний челендж','Скільки балів ти набереш?','Грай, набирай бали й порівнюй їх із другом. Чим швидше й точніше, тим більше балів.',
+  rndBadge()+c+'<label class="fld" for="gName">Введи ім\'я для реєстрації в грі<input id="gName" maxlength="24" autocomplete="given-name" value="'+esc(G.name)+'"></label>','<button class="btn" id="go" type="button" style="width:100%">Почати</button>');
  var go=function(){var v=$('#gName').value.trim();if(!v){toast("Напиши ім'я, щоб друг побачив, хто кинув виклик");$('#gName').focus();return}G.name=v;G.res=[];markStart();ex1()};
  $('#go').onclick=go;$('#gName').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
 }
