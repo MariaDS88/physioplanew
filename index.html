@@ -569,6 +569,14 @@ box-shadow:0 10px 16px rgba(0,0,0,.65),0 2px 0 #33322f,inset 0 3px 4px rgba(255,
 .sim-st{font-size:clamp(20px,5.6vw,25px);min-height:32px;margin:6px 0 2px}
 .simg{max-width:300px;gap:10px;margin:6px auto}
 .sp{border-radius:20px}
+.cf{position:relative;width:100%;max-width:330px;height:min(44dvh,330px);margin:8px auto;border:1px solid rgba(243,195,79,.3);border-radius:20px;background:radial-gradient(circle at 50% 40%,rgba(243,195,79,.08),rgba(5,5,8,.7));overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.cfs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.cd{position:absolute;width:84px;height:48px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;animation:cdp .14s ease-out;transition:transform .2s,opacity .2s}
+.cd::before{content:"";position:absolute;inset:-12px}
+.cd svg{width:100%;height:100%;fill:var(--c);filter:drop-shadow(0 0 9px var(--c));pointer-events:none}
+.cd.hit{transform:scale(1.5);opacity:0}
+.cd.bad{transform:scale(.7);opacity:.2}
+@keyframes cdp{from{transform:scale(.4);opacity:0}}
 .dgrid{display:grid;gap:8px;margin:8px auto;width:100%;max-width:300px}
 .dbb{aspect-ratio:3/2;border-radius:14px;border:2px solid rgba(236,219,178,.25);background:rgba(42,38,28,.75);padding:0;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
 .dbb svg{width:82%;height:auto;fill:var(--c)}
@@ -687,40 +695,46 @@ function ex1(){
  }
 }
 
-/* 2. Увага: гантельки */
+/* 2. Увага: злови золоту гантельку */
 function ex2(){
  clr();
- var PAIRS=[['#2E8BFF','#F3C34F'],['#2E8BFF','#FF6B9D'],['#4f86e8','#34E3A0'],['#4f86e8','#8a6cf0'],['#5b8fe6','#7f96ee'],['#5b8fe6','#74a0f2']];
- var CC=[3,3,3,4,4,5],RR=[3,3,3,4,4,4],NR=6,LIM=7000;
  var DB='<svg viewBox="0 0 64 32" aria-hidden="true"><rect x="2" y="9" width="7" height="14" rx="2"/><rect x="9" y="5" width="7" height="22" rx="2"/><rect x="16" y="14" width="32" height="4" rx="1.5"/><rect x="48" y="5" width="7" height="22" rx="2"/><rect x="55" y="9" width="7" height="14" rx="2"/></svg>';
- var ri=0,ok=0,mist=0,sumF=0,t0=0,iv=0,locked=true,odd=0;
- screen(2,'Вправа 2/4','Знайди гантельку іншого кольору','',
-  '<div class="timer"><i id="tbar"></i></div><div class="sim-st" id="ss"></div><div class="dgrid" id="dg"></div><div class="mut" id="mg" style="font-size:20px"></div>');
- function round(){
-  locked=false;var n=CC[ri]*RR[ri],p=PAIRS[ri],sw=Math.random()<.5,base=sw?p[1]:p[0],od=sw?p[0]:p[1];
-  odd=Math.floor(Math.random()*n);
-  $('#ss').textContent='Раунд '+(ri+1)+' з '+NR;$('#mg').textContent='';
-  var g=$('#dg'),h='';g.style.gridTemplateColumns='repeat('+CC[ri]+',1fr)';
-  for(var k=0;k<n;k++)h+='<button type="button" class="dbb" data-i="'+k+'" style="--c:'+(k===odd?od:base)+'" aria-label="Гантелька">'+DB+'</button>';
-  g.innerHTML=h;
-  [].forEach.call(g.querySelectorAll('.dbb'),function(b){b.onclick=function(){pick(+b.dataset.i)}});
-  t0=Date.now();clearInterval(iv);
-  iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)pick(-1)},50);timers.push(iv);
+ var DEC=['#2E8BFF','#e9edf5','#FF6B9D'],TOTAL=14,GOLD=10;
+ var seq=[];for(var k=0;k<TOTAL;k++)seq.push(k<GOLD?1:0);seq=shuffle(seq);if(!seq[0]){var j=seq.indexOf(1);seq[j]=0;seq[0]=1}
+ var i=0,caught=0,mist=0,missed=0,sumF=0,cur=null;
+ screen(2,'Вправа 2/4','Злови золоту гантельку','',
+  '<div class="timer"><i id="tbar" style="width:0"></i></div><div class="sim-st" id="ss"></div><div class="cf" id="cf"><button class="btn cfs" id="cfs" type="button">Тапни, щоб почати</button></div><div class="mut" id="mg" style="font-size:20px"></div>');
+ function stat(){$('#ss').innerHTML='Спіймано: <b style="color:var(--cyan)">'+caught+'</b> з '+GOLD+(mist?' · помилок: '+mist:'')}
+ function later(){i++;stat();$('#tbar').style.width=(i/TOTAL*100)+'%';var t=setTimeout(spawn,230+Math.random()*260);timers.push(t)}
+ function spawn(){
+  if(i>=TOTAL)return finish();
+  var f=$('#cf');if(!f)return;
+  var gold=seq[i],life=Math.round(1200-i*48),w=f.clientWidth,h=f.clientHeight,bw=84,bh=48;
+  var x=Math.random()*(w-bw-8)+4,y=Math.random()*(h-bh-8)+4;
+  var b=document.createElement('button');b.type='button';b.className='cd';
+  b.style.cssText='left:'+x+'px;top:'+y+'px;--c:'+(gold?'#f3c34f':DEC[i%3]);b.innerHTML=DB;b.setAttribute('aria-label','Гантелька');
+  f.appendChild(b);
+  var me={b:b,gold:gold,t:Date.now(),life:life,done:false};cur=me;
+  b.addEventListener('pointerdown',function(e){e.preventDefault();hit(me)});
+  me.to=setTimeout(function(){expire(me)},life);timers.push(me.to);
  }
- function pick(i){
-  if(locked)return;locked=true;clearInterval(iv);
-  var el=Date.now()-t0,good=i===odd,bs=[].slice.call(document.querySelectorAll('.dbb'));
-  if(good){ok++;sumF+=Math.max(0,1-el/LIM)}else mist++;
-  bs.forEach(function(b,n){b.disabled=true;if(n===odd)b.classList.add('ok');else if(n===i)b.classList.add('bad')});
-  $('#mg').textContent=good?'Є!':(i<0?'Час вийшов.':'Не та.');
-  ri++;if(ri<NR)at(round,650);else at(finish,650);
+ function hit(me){
+  if(me.done)return;me.done=true;clearTimeout(me.to);
+  if(me.gold){caught++;sumF+=Math.max(0,1-(Date.now()-me.t)/me.life);me.b.classList.add('hit')}
+  else{mist++;me.b.classList.add('bad')}
+  setTimeout(function(){me.b.remove()},220);later();
  }
+ function expire(me){
+  if(me.done)return;me.done=true;if(me.gold)missed++;me.b.remove();later();
+ }
+ $('#cfs').onclick=function(){this.remove();stat();spawn()};
+ stat();
  function finish(){
-  var r={base:Math.round(ok*70/NR),speed:Math.round(30*sumF/NR),bonus:ok===NR?10:0};G.res[1]=r;
-  $('#dg').innerHTML='';$('#ss').textContent='Готово';$('#mg').textContent='Знайдено: '+ok+' з '+NR+', помилок: '+mist;
+  var r={base:Math.max(0,Math.round((caught-mist*.5)*70/GOLD)),speed:Math.round(30*sumF/GOLD),bonus:(caught===GOLD&&mist===0)?10:0};G.res[1]=r;
+  r.base=Math.min(70,r.base);
+  $('#mg').textContent='Спіймано: '+caught+' з '+GOLD+', помилок: '+mist;
   doneRow(r,'балів за увагу',ex3);
  }
- round();
 }
 
 /* 3. Хто є хто */
@@ -765,7 +779,7 @@ function finale(){
 function ex4(){
  clr();
  screen(4,'Вправа 4/4','Біг містом','',
-  '<div class="mm"><svg id="msv" viewBox="0 0 360 120" aria-hidden="true"><rect width="360" height="120" rx="14" fill="#221f18"/><g stroke="rgba(214,190,136,.16)" stroke-width="3" fill="none"><path d="M0 54H360M0 96H360M78 0V120M160 0V120M250 0V120M300 0V120"/><path d="M170 0L360 78" stroke-width="5"/></g><ellipse cx="150" cy="100" rx="42" ry="13" fill="rgba(52,227,160,.18)"/><path d="M0 113C60 103 120 122 180 112S300 104 360 113" fill="none" stroke="rgba(229,182,72,.45)" stroke-width="8"/><path id="mp" d="M34 70C60 70 86 38 118 38C160 38 176 84 214 84C256 84 286 40 322 40" fill="none" stroke="#f3c34f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><g id="mn"></g><circle id="md" r="8" fill="#e5b648" stroke="#ffffff" stroke-width="3"/></svg></div><canvas id="rc" class="runc" width="960" height="520" aria-label="Гра: спортсмен біжить містом"></canvas><div class="mut" id="rs" style="font-size:20px">Тапни по полю, щоб побігти</div>',
+  '<div class="mm"><svg id="msv" viewBox="0 0 360 120" aria-hidden="true"><rect width="360" height="120" rx="14" fill="#221f18"/><g stroke="rgba(214,190,136,.16)" stroke-width="3" fill="none"><path d="M0 54H360M0 96H360M78 0V120M160 0V120M250 0V120M300 0V120"/><path d="M170 0L360 78" stroke-width="5"/></g><ellipse cx="150" cy="100" rx="42" ry="13" fill="rgba(52,227,160,.18)"/><path d="M0 113C60 103 120 122 180 112S300 104 360 113" fill="none" stroke="rgba(90,150,230,.55)" stroke-width="8"/><path id="mp" d="M34 70C60 70 86 38 118 38C160 38 176 84 214 84C256 84 286 40 322 40" fill="none" stroke="#f3c34f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><g id="mn"></g><circle id="md" r="8" fill="#e5b648" stroke="#ffffff" stroke-width="3"/></svg></div><canvas id="rc" class="runc" width="960" height="520" aria-label="Гра: спортсмен біжить містом"></canvas><div class="mut" id="rs" style="font-size:20px">Тапни по полю, щоб побігти</div>',
   '<button class="btn jb" id="jb" type="button">Стрибок</button>');
  var cv=$('#rc'),W=480,H=260,GY=206,PX=96,N=8,FIN=3700,TMIN=10,TMAX=16;
  var c=cv.getContext('2d');c.scale(2,2);
@@ -811,18 +825,19 @@ function ex4(){
  }
  function label(s,x,yy){c.font='700 21px Onest,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(16,15,11,.9)';c.strokeText(s,x,yy||GY-86);c.fillStyle='#ffffff';c.fillText(s,x,yy||GY-86)}
  function st1(){c.fillStyle='rgba(214,190,136,.22)';c.strokeStyle='rgba(236,219,178,.6)';c.lineWidth=1.5}
- function stadium(x){c.fillStyle='rgba(214,190,136,.18)';c.strokeStyle='rgba(236,219,178,.6)';c.lineWidth=1.5;
-  c.beginPath();c.ellipse(x+55,GY-20,58,20,0,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(x+55,GY-20,36,11,0,0,7);c.stroke();
-  c.beginPath();c.moveTo(x+55,GY-31);c.lineTo(x+55,GY-9);c.stroke();label('Стадіон «Авангард»',x+55,GY-48)}
- function cinema(x){st1();c.fillRect(x,GY-44,92,44);c.strokeRect(x,GY-44,92,44);
-  c.fillStyle='rgba(243,195,79,.3)';c.fillRect(x+6,GY-60,80,16);c.strokeRect(x+6,GY-60,80,16);
-  c.font='800 13px Onest,sans-serif';c.textAlign='center';c.fillStyle='#ffffff';c.fillText('ПРОМІНЬ',x+46,GY-48);
-  c.fillStyle='rgba(243,195,79,.35)';c.fillRect(x+34,GY-26,24,26);
-  label('Кінотеатр «Промінь»',x+46,GY-72)}
- function faculty(x){st1();c.fillRect(x,GY-42,90,42);c.strokeRect(x,GY-42,90,42);
-  c.beginPath();c.moveTo(x-6,GY-42);c.lineTo(x+45,GY-66);c.lineTo(x+96,GY-42);c.closePath();c.fill();c.stroke();
-  for(var k=1;k<5;k++){c.beginPath();c.moveTo(x+k*18,GY-40);c.lineTo(x+k*18,GY-2);c.stroke()}
-  label('Істор. факультет',x+45,GY-76)}
+ var IM=['img/cinema.jpg','img/stadium.jpg','img/faculty.jpg'].map(function(u){var m=new Image();m.src=u;return m});
+ function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ function card(im,cx,lab){
+  if(cx<-120||cx>W+120)return;
+  var w=116,h=70,x=cx-w/2,y=84;
+  c.save();rr(x,y,w,h,12);c.clip();
+  if(im.complete&&im.naturalWidth){var r=Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*r,dh=im.naturalHeight*r;c.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}else{c.fillStyle='#1a1608';c.fillRect(x,y,w,h)}
+  c.restore();c.strokeStyle='#f3c34f';c.lineWidth=2.5;rr(x,y,w,h,12);c.stroke();
+  c.strokeStyle='rgba(243,195,79,.55)';c.lineWidth=2;c.beginPath();c.moveTo(cx,y+h);c.lineTo(cx,GY);c.stroke();
+  label(lab,cx,y-9)}
+ function cinema(cx){card(IM[0],cx,'Кінотеатр «Промінь»')}
+ function stadium(cx){card(IM[1],cx,'Стадіон «Авангард»')}
+ function faculty(cx){card(IM[2],cx,'Істор. факультет')}
  function gym(x){c.fillStyle='rgba(243,195,79,.16)';c.strokeStyle='#f3c34f';c.lineWidth=2.5;c.fillRect(x,GY-70,150,70);c.strokeRect(x,GY-70,150,70);
   c.fillStyle='rgba(243,195,79,.35)';c.fillRect(x+62,GY-34,26,34);
   c.font='800 20px Onest,sans-serif';c.textAlign='center';c.fillStyle='#ffffff';c.fillText('PHYSIO PLANET',x+75,GY-52);c.font='800 17px Onest,sans-serif';c.fillStyle='#f3c34f';c.fillText('CLUB',x+75,GY-38);
@@ -862,7 +877,7 @@ function ex4(){
   bg();
   c.fillStyle='#4c4433';c.fillRect(0,GY,W,34);c.strokeStyle='rgba(243,195,79,.55)';c.lineWidth=2;c.beginPath();c.moveTo(0,GY);c.lineTo(W,GY);c.stroke();
   c.strokeStyle='rgba(236,219,178,.5)';c.lineWidth=2;c.setLineDash([16,14]);c.lineDashOffset=dist%30;c.beginPath();c.moveTo(0,GY+19);c.lineTo(W,GY+19);c.stroke();c.setLineDash([]);
-  cinema(MA[0]*FIN-46-dist);stadium(MA[1]*FIN-55-dist);faculty(MA[2]*FIN-45-dist);gym(FIN-dist-60);
+  cinema(MA[0]*FIN-dist);stadium(MA[1]*FIN-dist);faculty(MA[2]*FIN-dist);gym(FIN-dist-60);
   c.strokeStyle='#f3c34f';c.lineWidth=3;c.beginPath();c.moveTo(FIN-dist+30,GY-4);c.lineTo(FIN-dist+30,GY+34);c.stroke();
   obs.forEach(drawObs);player();
   c.fillStyle='rgba(191,179,152,.25)';c.fillRect(16,14,W-32,6);c.fillStyle='#f3c34f';c.fillRect(16,14,(W-32)*p,6);
