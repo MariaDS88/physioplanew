@@ -78,7 +78,6 @@ section{position:relative;padding:76px 20px}
 <p class="lead">В нашому залі ти стаєш сильнішим, а в цій грі тренуєш пам'ять, увагу і швидкість реакції. Грай, змагайся з друзями і вигравай новорічний подарунок.</p>
 <p class="lead lead2">У грі ти отримуєш бали, а за результатами тижня можеш виграти головний приз.</p>
 <div class="cta"><button class="btn" type="button" data-play>Почати гру</button></div>
-<div class="demo"><button id="demoFriend" type="button">Прев'ю: як бачить гру друг, якому кинули виклик</button></div>
 </div></section>
 
 <style>
@@ -227,6 +226,34 @@ body.gopen{overflow:hidden}
 <p class="ps">Ще одна спроба чекає в залі: скануй QR-код на рецепції. Працює один раз на людину.</p>
 </div></section>
 
+
+<style>
+.foot{padding:50px 20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(2,5,14,.78);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;overflow:auto}
+.modal.show{display:grid}
+.box{width:min(440px,100%);background:linear-gradient(180deg,#0f1f4d,#0a1330);border:1px solid rgba(243,195,79,.4);border-radius:26px;padding:30px 26px;text-align:center;box-shadow:0 30px 90px -20px rgba(46,139,255,.7);animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.box .orb{width:112px;height:56px;margin:0 auto 14px;filter:drop-shadow(0 0 10px #9fd0ff)}
+.box .orb svg{width:100%;height:100%;display:block;overflow:visible}
+.box h3{font-size:22px}
+.gift{margin:12px 0 4px;font-family:var(--display);font-size:clamp(26px,6vw,34px);color:var(--cyan);text-shadow:0 0 22px rgba(243,195,79,.5)}
+.box p.s{color:var(--muted);font-size:15px;margin-top:10px}
+form{display:grid;gap:10px;margin-top:20px;text-align:left}
+label{font-size:13px;color:var(--muted)}
+.note{font-size:12px;color:#6f86b3;margin-top:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;color:#aebfdf;margin-top:16px;line-height:1.45;cursor:pointer}
+.agree input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#2E8BFF}
+.agree a{color:var(--cyan)}
+.rnd{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:rgba(243,195,79,.08);border:1px solid rgba(243,195,79,.4);color:#d6f6ff;font-size:14.5px}
+.rnd b{color:var(--cyan)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#12306e;border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+</style>
+<footer class="foot"><div class="wrap">
+<div><b style="color:var(--ink)">Physioplanet</b><br>Луцьк, центр міста</div>
+<div>Instagram: @physioplanet_sports.club<br>Луцьк, вул. 8 Березня, 8<br>Телефон: додамо</div>
+</div></footer>
 <style>
 .docs{padding-top:40px}
 .docs h2{font-size:18px;color:var(--muted);font-weight:600}
@@ -239,11 +266,9 @@ body.gopen{overflow:hidden}
 .dbody ol,.dbody ul{margin:0 0 8px;padding-left:20px}
 .dbody li{margin-bottom:5px}
 mark.fill{background:rgba(255,176,46,.22);color:#ffe0a3;padding:1px 6px;border-radius:6px}
-.dnote{margin-top:14px;font-size:13px;color:#8fa3c8}
+.dnote{display:none}
 </style>
 <section class="docs" id="docs"><div class="wrap">
-<div class="eyebrow">Документи</div>
-<h2>Правила акції, оферта і політика конфіденційності</h2>
 <div class="dtabs">
 
 <details id="rules"><summary>Правила акції «Новорічний челендж Physioplanet»</summary><div class="dbody">
@@ -343,35 +368,19 @@ mark.fill{background:rgba(255,176,46,.22);color:#ffe0a3;padding:1px 6px;border-r
 </div>
 <p class="dnote">Жовті поля [у дужках] треба заповнити даними Організатора перед запуском. Тексти складені як типові й потребують перегляду юристом.</p>
 </div></section>
-
 <style>
-.foot{padding:50px 20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
-.modal{position:fixed;inset:0;z-index:80;background:rgba(2,5,14,.78);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;overflow:auto}
-.modal.show{display:grid}
-.box{width:min(440px,100%);background:linear-gradient(180deg,#0f1f4d,#0a1330);border:1px solid rgba(243,195,79,.4);border-radius:26px;padding:30px 26px;text-align:center;box-shadow:0 30px 90px -20px rgba(46,139,255,.7);animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
-@keyframes pop{from{transform:scale(.8);opacity:0}}
-.box .orb{width:112px;height:56px;margin:0 auto 14px;filter:drop-shadow(0 0 10px #9fd0ff)}
-.box .orb svg{width:100%;height:100%;display:block;overflow:visible}
-.box h3{font-size:22px}
-.gift{margin:12px 0 4px;font-family:var(--display);font-size:clamp(26px,6vw,34px);color:var(--cyan);text-shadow:0 0 22px rgba(243,195,79,.5)}
-.box p.s{color:var(--muted);font-size:15px;margin-top:10px}
-form{display:grid;gap:10px;margin-top:20px;text-align:left}
-label{font-size:13px;color:var(--muted)}
-.note{font-size:12px;color:#6f86b3;margin-top:12px}
-.agree{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;color:#aebfdf;margin-top:16px;line-height:1.45;cursor:pointer}
-.agree input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#2E8BFF}
-.agree a{color:var(--cyan)}
-.rnd{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:rgba(243,195,79,.08);border:1px solid rgba(243,195,79,.4);color:#d6f6ff;font-size:14.5px}
-.rnd b{color:var(--cyan)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#12306e;border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
-.toast.show{opacity:1}
+.docs{padding:0 0 70px;border-top:0}
+.docs .wrap{max-width:760px}
+.dtabs{margin-top:0;display:grid;gap:4px}
+.dtabs details{border:0;border-radius:6px;background:rgba(243,195,79,.1);padding:0 14px}
+.dtabs summary{cursor:pointer;padding:7px 0;font-weight:500;font-size:12px;color:var(--cyan);letter-spacing:.02em}
+.dtabs .dbody{font-size:14px}
+.fab{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(20px);transition:.25s}
+.fab.show{opacity:1;transform:none}
+.fab .btn{pointer-events:auto;width:100%;max-width:420px;padding:18px 24px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 1px rgba(243,195,79,.4)}
+body.gopen .fab{display:none}
 </style>
-<footer class="foot"><div class="wrap">
-<div><b style="color:var(--ink)">Physioplanet</b><br>Луцьк, центр міста</div>
-<div>Instagram: @physioplanet_sports.club<br>Луцьк, вул. 8 Березня, 8<br>Телефон: додамо</div>
-<div><a href="#rules" data-doc="rules" style="color:var(--muted)">Правила акції</a><br><a href="#oferta" data-doc="oferta" style="color:var(--muted)">Договір оферти</a><br><a href="#privacy" data-doc="privacy" style="color:var(--muted)">Політика конфіденційності</a></div>
-</div></footer>
+<div class="fab" id="fab"><button class="btn" type="button" data-play>Почати гру</button></div>
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box">
@@ -729,9 +738,10 @@ $('#form').addEventListener('submit',function(e){
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('show')&&!$('#modal').classList.contains('show'))closeGame()});
 [].forEach.call(document.querySelectorAll('[data-play]'),function(b){b.addEventListener('click',function(){openGame()})});
-$('#demoFriend').onclick=function(){challenge={name:'Олена',s:214};G.res=[];openGame()};
 if(challenge)openGame();
 })();
+(function(){var f=document.getElementById('fab'),c=document.querySelector('.hero .cta .btn');if(!f||!c)return;var on=function(v){f.classList.toggle('show',v)};
+try{new IntersectionObserver(function(e){var r=e[0].boundingClientRect;on(!e[0].isIntersecting&&r.top<0)},{threshold:0}).observe(c)}catch(x){addEventListener('scroll',function(){on(scrollY>500)})}})();
 </script>
 
 </body>
