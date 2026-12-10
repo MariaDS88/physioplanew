@@ -92,7 +92,7 @@ section{position:relative;padding:76px 20px}
 .logo .lg{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:2px solid #f3c34f;color:#f3c34f;font:800 24px 'Montserrat';text-shadow:none}
 .top nav a{color:#e8e1d0}.top nav a:hover{color:#f3c34f}
 .hero{padding-top:34px;padding-bottom:40px}
-.hero::before{background:url(img/hero.jpg) 70% center/cover;opacity:.7;-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 70%),linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 5%,#000 70%),linear-gradient(180deg,#000 70%,transparent);mask-composite:intersect}
+.hero::before{background:url(img/hero.jpg) 68% center/cover;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 70%),linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 5%,#000 70%),linear-gradient(180deg,#000 70%,transparent);mask-composite:intersect}
 section.hero .ey2{font:600 clamp(20px,5.2vw,30px)/1.2 'Montserrat',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f3c34f;margin:0 0 6px}
 section.hero h1.mega{display:block;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font:800 clamp(40px,13vw,104px)/1.02 'Montserrat',sans-serif;letter-spacing:-.01em;text-transform:uppercase;background:linear-gradient(180deg,#ffe9a6,#f3c34f 55%,#c8921f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 24px rgba(243,195,79,.25))}
 section.hero .four{font-size:clamp(22px,5.4vw,32px);margin-top:12px;color:#fff;font-weight:500}
@@ -116,7 +116,11 @@ section.hero p.lead{max-width:420px;margin-top:16px;color:#e8e1d0;font-size:clam
 .how .hc b{font:700 22px/1.2 var(--body)}
 .how .hc p{display:none}
 .win-note{display:flex;align-items:center;gap:16px;font-size:23px;line-height:1.4;max-width:720px;border-radius:22px}
-.win-note svg{width:64px;height:56px;flex:none;color:#f3c34f}
+.win-note .gimg{width:150px;height:150px;object-fit:cover;border-radius:18px;flex:none;box-shadow:0 10px 30px -10px rgba(243,195,79,.5)}
+@media(max-width:600px){.win-note{flex-direction:column;align-items:flex-start}.win-note .gimg{width:100%;height:190px}}
+section.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,9,.88) 0,rgba(7,7,9,.55) 45%,transparent 80%);pointer-events:none}
+section.hero .wrap{z-index:1}
+@media(max-width:700px){section.hero::after{display:none}.hero::before{top:34%;background-position:75% center;opacity:1;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,#000);mask-image:linear-gradient(180deg,transparent,#000 40%,#000);-webkit-mask-composite:source-over;mask-composite:add}.strip{margin-top:150px}}
 .win-note b.wt{display:block;font:800 clamp(22px,5vw,30px)/1.15 'Montserrat',sans-serif;text-transform:uppercase;color:#f3c34f;margin-bottom:6px}
 </style>
 
@@ -292,7 +296,7 @@ body.gopen{overflow:hidden}
 <div class="rd"><b>Раунд 3</b><span>24-30 грудня</span><em>Підсумки 31 грудня</em></div>
 </div>
 <p class="ps">На початку кожного раунду бали обнуляються, і рейтинг стартує заново. Тож почати можна будь-коли: у кожного тижня свій переможець.</p>
-<div class="win-note"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="18" width="36" height="8" rx="2"/><path d="M9 26v16h30V26M24 18v24"/><path d="M24 18c-4-1-10-3-9-8 1-4 7-3 9 8zM24 18c4-1 10-3 9-8-1-4-7-3-9 8z"/></svg><div><b class="wt">Щотижня переможці!</b>Переможець тижня визначається за набраними балами й отримує <b>1 місяць у подарунок</b>. А кожен учасник отримує свій подарунок.</div></div>
+<div class="win-note"><img class="gimg" src="img/gift.jpg" alt="Подарунок" loading="lazy"><div><b class="wt">Щотижня переможці!</b>Переможець тижня визначається за набраними балами й отримує <b>1 місяць у подарунок</b>. А кожен учасник отримує свій подарунок.</div></div>
 <h3 class="rh">Як зараховуються бали друзів</h3>
 <ol class="steps2">
 <li>Ти зіграв і отримав особисте посилання. Надсилаєш його другу.</li>
