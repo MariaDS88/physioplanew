@@ -700,44 +700,52 @@ function ex1(){
  }
 }
 
-/* 2. Увага: злови золоту гантельку */
+/* 2. Увага: злови синю гантельку */
 function ex2(){
  clr();
  var DB='<svg viewBox="0 0 64 32" aria-hidden="true"><rect x="2" y="9" width="7" height="14" rx="2"/><rect x="9" y="5" width="7" height="22" rx="2"/><rect x="16" y="14" width="32" height="4" rx="1.5"/><rect x="48" y="5" width="7" height="22" rx="2"/><rect x="55" y="9" width="7" height="14" rx="2"/></svg>';
- var DEC=['#f3c34f','#2E8BFF','#FF6B9D'],TOTAL=14,GOLD=10;
- var seq=[];for(var k=0;k<TOTAL;k++)seq.push(k<GOLD?1:0);seq=shuffle(seq);if(!seq[0]){var j=seq.indexOf(1);seq[j]=0;seq[0]=1}
- var i=0,caught=0,mist=0,missed=0,sumF=0,cur=null;
- screen(2,'Вправа 2/4 · розвиваємо увагу','Злови зелену гантельку','Натискай лише на зелену гантельку. Інший колір - помилка.',
+ var BLUE='#2E8BFF',DEC=['#34E3A0','#f3c34f','#FF6B9D','#a78bfa','#f4f4f8','#ff8a1e','#22d3ee'],TOTAL=22,GOAL=10;
+ var seq=[];for(var k=0;k<TOTAL;k++)seq.push(k<GOAL?1:0);seq=shuffle(seq);if(!seq[0]){var j=seq.indexOf(1);seq[j]=0;seq[0]=1}
+ var si=0,res=0,caught=0,mist=0,sumF=0,live=[],ended=false;
+ screen(2,'Вправа 2/4 · розвиваємо увагу','Злови синю гантельку','Натискай лише на синю гантельку. Інший колір - помилка.',
   '<div class="timer"><i id="tbar" style="width:0"></i></div><div class="sim-st" id="ss"></div><div class="cf" id="cf"><button class="btn cfs" id="cfs" type="button">Тапни, щоб почати</button></div><div class="mut" id="mg" style="font-size:20px"></div>');
- function stat(){$('#ss').innerHTML='Спіймано: <b style="color:var(--cyan)">'+caught+'</b> з '+GOLD+(mist?' · помилок: '+mist:'')}
- function later(){i++;stat();$('#tbar').style.width=(i/TOTAL*100)+'%';var t=setTimeout(spawn,230+Math.random()*260);timers.push(t)}
+ function stat(){$('#ss').innerHTML='Спіймано: <b style="color:var(--cyan)">'+caught+'</b> з '+GOAL+(mist?' · помилок: '+mist:'')}
+ function resolved(){res++;stat();$('#tbar').style.width=(res/TOTAL*100)+'%';if(res>=TOTAL)finish()}
+ function place(f){
+  var w=f.clientWidth,h=f.clientHeight,bw=84,bh=48,x=0,y=0;
+  for(var n=0;n<25;n++){x=Math.random()*(w-bw-8)+4;y=Math.random()*(h-bh-8)+4;
+   var bad=live.some(function(o){return Math.abs(o.x-x)<bw+10&&Math.abs(o.y-y)<bh+10});if(!bad)break}
+  return [x,y]}
  function spawn(){
-  if(i>=TOTAL)return finish();
+  if(ended||si>=TOTAL)return;
   var f=$('#cf');if(!f)return;
-  var gold=seq[i],life=Math.round(1200-i*48),w=f.clientWidth,h=f.clientHeight,bw=84,bh=48;
-  var x=Math.random()*(w-bw-8)+4,y=Math.random()*(h-bh-8)+4;
+  var tg=seq[si],life=Math.max(620,Math.round(1300-si*34)),pp=place(f);
   var b=document.createElement('button');b.type='button';b.className='cd';
-  b.style.cssText='left:'+x+'px;top:'+y+'px;--c:'+(gold?'#34E3A0':DEC[i%3]);b.innerHTML=DB;b.setAttribute('aria-label','Гантелька');
+  b.style.cssText='left:'+pp[0]+'px;top:'+pp[1]+'px;--c:'+(tg?BLUE:DEC[Math.floor(Math.random()*DEC.length)]);b.innerHTML=DB;b.setAttribute('aria-label','Гантелька');
   f.appendChild(b);
-  var me={b:b,gold:gold,t:Date.now(),life:life,done:false};cur=me;
+  var me={b:b,tg:tg,t:Date.now(),life:life,done:false,x:pp[0],y:pp[1]};live.push(me);si++;
   b.addEventListener('pointerdown',function(e){e.preventDefault();hit(me)});
-  me.to=setTimeout(function(){expire(me)},life);timers.push(me.to);
+  me.to=setTimeout(function(){drop(me,false)},life);timers.push(me.to);
+  var gap=Math.max(360,Math.round(900-si*26)+Math.random()*180);
+  var t=setTimeout(spawn,gap);timers.push(t);
  }
- function hit(me){
+ function drop(me,byTap){
   if(me.done)return;me.done=true;clearTimeout(me.to);
-  if(me.gold){caught++;sumF+=Math.max(0,1-(Date.now()-me.t)/me.life);me.b.classList.add('hit')}
-  else{mist++;me.b.classList.add('bad')}
-  setTimeout(function(){me.b.remove()},220);later();
+  live=live.filter(function(o){return o!==me});
+  if(byTap){
+   if(me.tg){caught++;sumF+=Math.max(0,1-(Date.now()-me.t)/me.life);me.b.classList.add('hit')}
+   else{mist++;me.b.classList.add('bad')}
+   setTimeout(function(){me.b.remove()},220)
+  }else me.b.remove();
+  resolved();
  }
- function expire(me){
-  if(me.done)return;me.done=true;if(me.gold)missed++;me.b.remove();later();
- }
+ function hit(me){drop(me,true)}
  $('#cfs').onclick=function(){this.remove();stat();spawn()};
  stat();
  function finish(){
-  var r={base:Math.max(0,Math.round((caught-mist*.5)*70/GOLD)),speed:Math.round(30*sumF/GOLD),bonus:(caught===GOLD&&mist===0)?10:0};G.res[1]=r;
-  r.base=Math.min(70,r.base);
-  $('#mg').textContent='Спіймано: '+caught+' з '+GOLD+', помилок: '+mist;
+  if(ended)return;ended=true;
+  var r={base:Math.min(70,Math.max(0,Math.round((caught-mist*.5)*70/GOAL))),speed:Math.round(30*sumF/GOAL),bonus:(caught===GOAL&&mist===0)?10:0};G.res[1]=r;
+  $('#mg').textContent='Спіймано: '+caught+' з '+GOAL+', помилок: '+mist;
   doneRow(r,'балів за увагу',ex3);
  }
 }
@@ -790,7 +798,7 @@ function ex4(){
  screen(4,'Вправа 4/4 · розвиваємо реакцію','Біг містом','',
   '<div class="mm"><svg id="msv" viewBox="0 0 360 120" aria-hidden="true"><rect width="360" height="120" rx="14" fill="#221f18"/><g stroke="rgba(214,190,136,.16)" stroke-width="3" fill="none"><path d="M0 54H360M0 96H360M78 0V120M160 0V120M250 0V120M300 0V120"/><path d="M170 0L360 78" stroke-width="5"/></g><ellipse cx="150" cy="100" rx="42" ry="13" fill="rgba(52,227,160,.18)"/><path d="M0 113C60 103 120 122 180 112S300 104 360 113" fill="none" stroke="rgba(90,150,230,.55)" stroke-width="8"/><path id="mp" d="M34 70C60 70 86 38 118 38C160 38 176 84 214 84C256 84 286 40 322 40" fill="none" stroke="#f3c34f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><g id="mn"></g><circle id="md" r="8" fill="#e5b648" stroke="#ffffff" stroke-width="3"/></svg></div><canvas id="rc" class="runc" width="960" height="520" aria-label="Гра: спортсмен біжить містом"></canvas><div class="mut" id="rs" style="font-size:20px">Тапни по полю, щоб побігти</div>',
   '<button class="btn jb" id="jb" type="button">Стрибок</button>');
- var cv=$('#rc'),W=480,H=260,GY=206,PX=96,N=8,FIN=3700,TMIN=10,TMAX=16;
+ var cv=$('#rc'),W=480,H=260,GY=206,PX=96,N=11,FIN=4850,TMIN=11,TMAX=18;
  var c=cv.getContext('2d');c.scale(2,2);
  var MA=[.04,.36,.66];
  var NODES=[['Кінотеатр «Промінь»',34,70,'start',8,94],['Стадіон «Авангард»',118,38,'middle',118,21],['Істор. факультет',214,84,'start',226,106],['Physio Planet Club',322,40,'end',354,22]];
@@ -798,8 +806,8 @@ function ex4(){
  NODES.forEach(function(n){var bl=0,bd=1e9;for(var L=0;L<=mL;L+=1){var q=mp.getPointAtLength(L),d=(q.x-n[1])*(q.x-n[1])+(q.y-n[2])*(q.y-n[2]);if(d<bd){bd=d;bl=L}}NL.push(bl)});
  $('#mn').innerHTML=NODES.map(function(n,k){var g=k===3;return '<circle cx="'+n[1]+'" cy="'+n[2]+'" r="'+(g?8:6)+'" fill="'+(g?'#f3c34f':'#ecdbb2')+'" stroke="#11100c" stroke-width="2"/><text x="'+n[4]+'" y="'+n[5]+'" text-anchor="'+n[3]+'" font-size="'+(g?15:14)+'" font-weight="800" fill="'+(g?'#f3c34f':'#ffffff')+'" stroke="#11100c" stroke-width="4" paint-order="stroke" stroke-linejoin="round">'+n[0]+'</text>'}).join('');
  function mapMove(p){var L,k=0;if(p<=KP[0])L=NL[0];else{while(k<2&&p>KP[k+1])k++;var u=Math.min(1,(p-KP[k])/(KP[k+1]-KP[k]));L=NL[k]+(NL[k+1]-NL[k])*u}var q=mp.getPointAtLength(L);md.setAttribute('cx',q.x);md.setAttribute('cy',q.y)}
- var obs=[];for(var i=0;i<N;i++)obs.push({x:560+i*400+(Math.random()*70-35),t:i%3,st:0});
- var dist=0,y=0,vy=0,v=310,slow=0,t=0,cool=0,stum=0,clearedN=0,state='idle',last=Date.now(),flash=0,oops=0,lastTap=0,iv=0,lastMap=0;
+ var obs=[],ox=560;for(var i=0;i<N;i++){obs.push({x:ox,t:i%3,st:0});if(i===3||i===7)obs.push({x:ox+118,t:(i+1)%3,st:0});ox+=345+Math.random()*75}
+ var dist=0,y=0,vy=0,v=340,slow=0,t=0,cool=0,stum=0,clearedN=0,state='idle',last=Date.now(),flash=0,oops=0,lastTap=0,iv=0,lastMap=0;
  function jump(){var n=Date.now();if(n-lastTap<90)return;lastTap=n;
   if(state==='idle'){state='run';last=Date.now();$('#rs').textContent='Бігом!';return}
   if(state==='run'&&y===0&&cool<=0&&slow<=0.6){vy=680}}
@@ -817,8 +825,8 @@ function ex4(){
     var pw=dist+PX;
     obs.forEach(function(o){
      if(o.st)return;
-     if(pw>o.x-20&&pw<o.x+20&&y<26){o.st=2;stum++;slow=1.1;flash=1.1;oops=.9}
-     else if(pw>=o.x+20){o.st=1;clearedN++;v=Math.min(400,v*1.04)}
+     if(pw>o.x-26&&pw<o.x+26&&y<34){o.st=2;stum++;slow=1.1;flash=1.1;oops=.9}
+     else if(pw>=o.x+20){o.st=1;clearedN++;v=Math.min(410,v*1.035)}
     });
     if(pw>=FIN){state='done';draw();finish();return}
    }
@@ -834,7 +842,7 @@ function ex4(){
  }
  function label(s,x,yy){c.font='700 21px Onest,sans-serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='rgba(16,15,11,.9)';c.strokeText(s,x,yy||GY-86);c.fillStyle='#ffffff';c.fillText(s,x,yy||GY-86)}
  function st1(){c.fillStyle='rgba(214,190,136,.22)';c.strokeStyle='rgba(236,219,178,.6)';c.lineWidth=1.5}
- var IM=['img/cinema.jpg','img/stadium.jpg','img/faculty.jpg'].map(function(u){var m=new Image();m.src=u;return m});
+ var IM=['img/cinema.jpg','img/stadium.jpg','img/faculty.jpg','img/gym.jpg'].map(function(u){var m=new Image();m.src=u;return m});
  function rr(x,y,w,h,r){r=0;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
  function card(im,cx,lab){
   var w=310,h=150,x=cx-w/2,y=GY-h;
@@ -847,16 +855,13 @@ function ex4(){
  function cinema(cx){card(IM[0],cx,'Кінотеатр «Промінь»')}
  function stadium(cx){card(IM[1],cx,'Стадіон «Авангард»')}
  function faculty(cx){card(IM[2],cx,'Істор. факультет')}
- function gym(x){c.fillStyle='rgba(243,195,79,.16)';c.strokeStyle='#f3c34f';c.lineWidth=2.5;c.fillRect(x,GY-70,150,70);c.strokeRect(x,GY-70,150,70);
-  c.fillStyle='rgba(243,195,79,.35)';c.fillRect(x+62,GY-34,26,34);
-  c.font='800 20px Onest,sans-serif';c.textAlign='center';c.fillStyle='#ffffff';c.fillText('PHYSIO PLANET',x+75,GY-52);c.font='800 17px Onest,sans-serif';c.fillStyle='#f3c34f';c.fillText('CLUB',x+75,GY-38);
-  label('вул. 8 Березня, 8',x+75,GY-80)}
- function drawObs(o){var x=o.x-dist;if(x<-60||x>W+60)return;
-  c.globalAlpha=o.st===2?.45:1;
-  if(o.t===0){c.fillStyle='#ffb02e';c.beginPath();c.moveTo(x-13,GY);c.lineTo(x,GY-30);c.lineTo(x+13,GY);c.closePath();c.fill();c.fillStyle='#ffffff';c.fillRect(x-7,GY-14,14,4)}
-  else if(o.t===1){c.fillStyle='#ffb02e';c.fillRect(x-20,GY-22,40,12);c.fillStyle='#221f18';for(var k=-16;k<16;k+=10){c.beginPath();c.moveTo(x+k,GY-22);c.lineTo(x+k+5,GY-22);c.lineTo(x+k-1,GY-10);c.lineTo(x+k-6,GY-10);c.fill()}c.fillStyle='#bfb398';c.fillRect(x-17,GY-10,4,10);c.fillRect(x+13,GY-10,4,10)}
-  else{c.fillStyle='#af9e78';c.fillRect(x-20,GY-24,40,7);c.fillStyle='#877853';c.fillRect(x-17,GY-17,5,17);c.fillRect(x+12,GY-17,5,17)}
-  c.globalAlpha=1}
+ function gym(cx){card(IM[3],cx,'Physio Planet Club')}
+ function drawObs(o){var x=o.x-dist;if(x<-70||x>W+70)return;
+  c.save();c.translate(x,GY);c.scale(1.5,1.5);c.globalAlpha=o.st===2?.45:1;c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=8;c.lineWidth=2;c.strokeStyle='#ffffff';c.lineJoin='round';
+  if(o.t===0){c.fillStyle='#ff8a1e';c.beginPath();c.moveTo(-13,0);c.lineTo(0,-32);c.lineTo(13,0);c.closePath();c.fill();c.stroke();c.shadowBlur=0;c.fillStyle='#ffffff';c.fillRect(-7,-14,14,5)}
+  else if(o.t===1){c.fillStyle='#ff8a1e';c.fillRect(-21,-24,42,13);c.strokeRect(-21,-24,42,13);c.shadowBlur=0;c.fillStyle='#ffffff';c.fillRect(-19,-11,5,11);c.fillRect(14,-11,5,11)}
+  else{c.fillStyle='#e23b3b';c.fillRect(-21,-26,42,8);c.strokeRect(-21,-26,42,8);c.shadowBlur=0;c.fillStyle='#ffffff';c.fillRect(-18,-18,5,18);c.fillRect(13,-18,5,18)}
+  c.restore()}
  function limb(x0,y0,a1,l1,a2,l2){var x1=x0+Math.sin(a1)*l1,y1=y0+Math.cos(a1)*l1,x2=x1+Math.sin(a2)*l2,y2=y1+Math.cos(a2)*l2;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineTo(x2,y2);c.stroke();return [x2,y2]}
  function player(){
   var air=y>0,ph=state==='run'?t*15:0;
@@ -886,7 +891,7 @@ function ex4(){
   bg();
   c.fillStyle='#4c4433';c.fillRect(0,GY,W,34);c.strokeStyle='rgba(243,195,79,.55)';c.lineWidth=2;c.beginPath();c.moveTo(0,GY);c.lineTo(W,GY);c.stroke();
   c.strokeStyle='rgba(236,219,178,.5)';c.lineWidth=2;c.setLineDash([16,14]);c.lineDashOffset=dist%30;c.beginPath();c.moveTo(0,GY+19);c.lineTo(W,GY+19);c.stroke();c.setLineDash([]);
-  cinema(MA[0]*FIN-dist);stadium(MA[1]*FIN-dist);faculty(MA[2]*FIN-dist);gym(FIN-dist-60);
+  cinema(MA[0]*FIN-dist);stadium(MA[1]*FIN-dist);faculty(MA[2]*FIN-dist);gym(FIN-dist+30);
   c.strokeStyle='#f3c34f';c.lineWidth=3;c.beginPath();c.moveTo(FIN-dist+30,GY-4);c.lineTo(FIN-dist+30,GY+34);c.stroke();
   obs.forEach(drawObs);player();
   c.fillStyle='rgba(191,179,152,.25)';c.fillRect(16,14,W-32,6);c.fillStyle='#f3c34f';c.fillRect(16,14,(W-32)*p,6);
@@ -897,7 +902,7 @@ function ex4(){
  function finish(){
   clearInterval(iv);
   var sp=Math.round(30*Math.max(0,Math.min(1,(TMAX-t)/(TMAX-TMIN))));
-  var r={base:Math.round(clearedN*70/N),speed:sp,bonus:stum===0?10:0};G.res[3]=r;
+  var r={base:Math.round(clearedN*70/obs.length),speed:sp,bonus:stum===0?10:0};G.res[3]=r;
   $('#rs').textContent='Фініш! Час '+t.toFixed(1)+' с, спотикань '+stum;
   doneRow(r,'балів за біг',fin);
  }
