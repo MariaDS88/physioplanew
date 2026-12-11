@@ -758,7 +758,9 @@ function ex1(){
   var rem=Math.max(0,LIMIT-(Date.now()-t0)/1000);
   var r={base:Math.round(solved*70/3),speed:solved===3?Math.round(30*rem/LIMIT):0,bonus:(solved===3&&overs===0)?10:0};G.res[0]=r;
   [].forEach.call(document.querySelectorAll('.pl'),function(b){b.disabled=true});
-  $('#mg').style.color='var(--muted)';$('#mg').textContent='Зібрано штанг: '+solved+' з 3, перебору: '+overs;
+  var part=(round<3&&tot>0)?'<div>Остання штанга: '+fmt(tot/10)+' з '+fmt(T[round]/10)+' кг, не зараховано</div>':'';
+  $('#mg').style.color='var(--ink)';$('#mg').style.fontSize='15px';$('#mg').style.lineHeight='1.5';
+  $('#mg').innerHTML='<div><b>Зібрано штанг: '+solved+' з 3</b>, перебору: '+overs+'</div>'+part+'<div>За штанги: +'+r.base+(solved===3?', за швидкість: +'+r.speed:', швидкість рахується, коли зібрано всі три')+(r.bonus?', бонус: +'+r.bonus:'')+'</div><div><b>Разом за вправу: +'+sum(r)+'</b></div>';
   doneRow(r,'балів за штангу',ex2);
  }
 }
