@@ -694,6 +694,7 @@ function fmt(n){return String(n).replace('.',',')}
 var challenge=null,ref='';
 try{var q=new URLSearchParams(location.search);ref=(q.get('ref')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,12);if(q.get('from')&&+q.get('s')>0)challenge={name:q.get('from').slice(0,24),s:Math.min(MAXPTS,+q.get('s'))}}catch(e){}
 
+var ADM=false;try{ADM=new URLSearchParams(location.search).get('adm')==='PPC100'}catch(e){}
 var TRY='';try{TRY=(new URLSearchParams(location.search).get('try')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);if(new URLSearchParams(location.search).get('reset')==='1'){localStorage.removeItem('pp_play_'+RI.n);localStorage.removeItem('pp_used')}}catch(e){}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -704,7 +705,7 @@ var box=$('#gbox');var G={name:'',res:[],total:0,disc:[],picked:null};
 var timers=[],onKey=null;
 function clr(){timers.forEach(function(t){clearInterval(t);clearTimeout(t)});timers=[];if(onKey){document.removeEventListener('keydown',onKey);onKey=null}}
 function sum(r){return r.base+r.speed+r.bonus}
-function total(){return G.res.reduce(function(a,r){return a+sum(r)},0)}
+function total(){return G.res.reduce(function(a,r){return a+sum(r)},0)+(ADM?100:0)}
 
 function screen(step,label,title,desc,body,foot,stick){
  var d=[1,2,3,4].map(function(i){return '<i class="'+(i<step?'done':i===step?'now':'')+'"></i>'}).join('');
@@ -1023,11 +1024,11 @@ function fin(){
  clr();
  G.total=total();var pl=lsGet('pp_play_'+RI.n)||{};pl.score=G.total;pl.name=G.name;lsSet('pp_play_'+RI.n,pl);
  var names=['Штанга','Гантельки','Хто є хто','Біг містом'];
- var rows=G.res.map(function(r,i){return '<tr><td>'+names[i]+'</td><td>'+r.base+'</td><td>'+r.speed+'</td><td>'+r.bonus+'</td><td>'+sum(r)+'</td></tr>'}).join('');
+ var rows=G.res.map(function(r,i){return '<tr><td>'+names[i]+'</td><td>'+r.base+'</td><td>'+r.speed+'</td><td>'+r.bonus+'</td><td>'+sum(r)+'</td></tr>'}).join('')+(ADM?'<tr><td>Бонус від адміністратора</td><td></td><td></td><td></td><td>100</td></tr>':'');
  var vs='';
  if(challenge){var win=G.total>challenge.s,tie=G.total===challenge.s;
   vs='<div class="vs"><div class="'+(win?'w':'')+'"><b>'+G.total+'</b><span>'+esc(G.name)+'</span></div><em>VS</em><div class="'+(!win&&!tie?'w':'')+'"><b>'+challenge.s+'</b><span>'+esc(challenge.name)+'</span></div></div><div class="verdict" style="color:'+(win?'var(--ok)':tie?'var(--cyan)':'#ffb02e')+'">'+(win?'Є перемога! '+esc(challenge.name)+' побачить твій результат. Зареєструйся в грі, коли забиратимеш подарунок, і твої бали додадуться їй, а вона отримає ще одну спробу.':tie?'Нічия! Зіграй ще раз, щоб вирватись уперед.':'Трохи не вистачило. Ще можна випередити. Зареєструйся в грі, коли забиратимеш подарунок, і твої бали додадуться '+esc(challenge.name)+'.')+'</div>'}
- var body='<div class="rtot">'+G.total+' <small>з '+MAXPTS+' балів</small></div>'+vs+
+ var body='<div class="rtot">'+G.total+' <small>з '+(MAXPTS+(ADM?100:0))+' балів</small></div>'+vs+
   '<h3 class="sh3">Як рахувались бали</h3><p class="fnote">До 70 за правильність, до 30 за швидкість, 10 бонус. Максимум '+MAXPTS+'.</p><table class="tbl"><thead><tr><th>Вправа</th><th>Вірно</th><th>Швидк.</th><th>Бонус</th><th>Разом</th></tr></thead><tbody>'+rows+'</tbody></table>';
  screen(4,'Фініш','Вітаємо, ти набрав '+balls(G.total),'',body,
   '<button class="btn" id="toScratch" type="button" style="width:100%">Обрати подарунок</button>',true);
@@ -1097,7 +1098,7 @@ $('#form').addEventListener('submit',function(e){
  if(!$('#agree').checked){toast('Постав галочку згоди');return}
  var ph=$('#fPhone').value.replace(/[^\d+]/g,'');
  if(ph.replace(/\D/g,'').length<10){toast('Перевір номер телефону');return}
- var rec={name:$('#fName').value.trim(),phone:ph,score:G.total,discount:G.disc[G.picked],round:RI.n,ref:ref,consent:true,created_at:new Date().toISOString()};
+ var rec={name:$('#fName').value.trim(),phone:ph,score:G.total,discount:G.disc[G.picked],round:RI.n,ref:ref||(ADM?'ADM':''),consent:true,created_at:new Date().toISOString()};
  var btn=$('#fSend');btn.disabled=true;btn.textContent='Надсилаємо...';
  var reset=function(){btn.disabled=false;btn.textContent='Забрати подарунок'};
  var done=function(code){var pl=lsGet('pp_play_'+RI.n)||{};var L=location.origin+location.pathname+'?from='+encodeURIComponent(rec.name)+'&s='+G.total+'&ref='+encodeURIComponent(code||'');var TG='https://t.me/'+CONFIG.BOT+'?start=g_'+encodeURIComponent(code||'');pl.pend=null;pl.fixed=true;pl.lnk=L;pl.tg=TG;lsSet('pp_play_'+RI.n,pl);$('#lnk').value=L;$('#tgOpen').href=TG;$('#mMain').hidden=true;$('#mDone').hidden=false;reset()};
