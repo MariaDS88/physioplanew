@@ -309,6 +309,7 @@ body.gopen{overflow:hidden}
 .sc{position:relative;aspect-ratio:300/220;border-radius:18px;overflow:hidden;border:1px solid rgba(236,219,178,.5);box-shadow:0 10px 30px -14px rgba(229,182,72,.8);transition:opacity .4s,transform .3s}
 .sc.lock{opacity:.35;pointer-events:none;transform:scale(.96)}
 .scu{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:0;background:radial-gradient(circle at 50% 30%,#9c7b2f,#2f2a1f);text-align:center}
+.dbp{width:62%;max-height:34%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 .scu span{font-size:21px;color:#f5edd9;letter-spacing:.08em;text-transform:uppercase}
 .scu b{font-family:var(--display);font-size:clamp(37px,11vw,52px);color:var(--cyan);text-shadow:0 0 22px rgba(243,195,79,.6);line-height:1.1}
 .scc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
@@ -758,7 +759,9 @@ function ex1(){
   var rem=Math.max(0,LIMIT-(Date.now()-t0)/1000);
   var r={base:Math.round(solved*70/3),speed:solved===3?Math.round(30*rem/LIMIT):0,bonus:(solved===3&&overs===0)?10:0};G.res[0]=r;
   [].forEach.call(document.querySelectorAll('.pl'),function(b){b.disabled=true});
-  var part=(round<3&&tot>0)?'<div>Остання штанга: '+fmt(tot/10)+' з '+fmt(T[round]/10)+' кг, не зараховано</div>':'';
+  if(solved===3){$('#tg').innerHTML='<span class="tgv">Супер! Завдання виконано</span>';$('#tt').textContent=fmt(T[2]/10)+' з '+fmt(T[2]/10)+' кг';}
+  else{$('#tg').innerHTML='<span class="tgv">Час вийшов</span>';$('#tt').textContent='Зібрано штанг: '+solved+' з 3';st=[];bar();}
+  var part='';
   $('#mg').style.color='var(--ink)';$('#mg').style.fontSize='15px';$('#mg').style.lineHeight='1.5';
   $('#mg').innerHTML='<div><b>Зібрано штанг: '+solved+' з 3</b>, перебору: '+overs+'</div>'+part+'<div>За штанги: +'+r.base+(solved===3?', за швидкість: +'+r.speed:', швидкість рахується, коли зібрано всі три')+(r.bonus?', бонус: +'+r.bonus:'')+'</div><div><b>Разом за вправу: +'+sum(r)+'</b></div>';
   doneRow(r,'балів за штангу',ex2);
@@ -1048,7 +1051,7 @@ function scratch(){
  clr();
  G.disc=shuffle([5,5,10,15]);G.picked=null;
  screen(5,'Ти набрав '+balls(G.total)+' і виграв подарунок','Обери свій подарунок','Тут чотири подарунки. Обери один і сотри його пальцем. Інші закриються: забрати можна лише один.',
-  '<div class="scg" id="scg">'+G.disc.map(function(d,i){return '<div class="sc" data-i="'+i+'"><div class="scu"><span>Знижка</span><b>'+d+'%</b></div><canvas class="scc" width="300" height="220"></canvas></div>'}).join('')+'</div><p class="mut" id="sch" style="font-size:20px">Усередині знижка на абонемент: 5%, 10% або 15%.</p>','');
+  '<div class="scg" id="scg">'+G.disc.map(function(d,i){return '<div class="sc" data-i="'+i+'"><div class="scu"><img src="img/db.png" alt="" class="dbp"><span>Знижка</span><b>'+d+'%</b></div><canvas class="scc" width="300" height="220"></canvas></div>'}).join('')+'</div><p class="mut" id="sch" style="font-size:20px">Усередині знижка на абонемент: 5%, 10% або 15%.</p>','');
  [].forEach.call(document.querySelectorAll('.sc'),function(card){
   var i=+card.dataset.i,cv=card.querySelector('canvas'),c=cv.getContext('2d'),draw=false,moves=0,revealed=false,lp=null;
   foil(cv);
@@ -1069,7 +1072,7 @@ function tgLink(){
 }
 function openGift(i){
  var pl=lsGet('pp_play_'+RI.n)||{};pl.score=G.total;pl.name=G.name;if(!pl.fixed)pl.pend={disc:G.disc,picked:G.picked};lsSet('pp_play_'+RI.n,pl);
- $('#mOrb').innerHTML=db(i);$('#mGift').innerHTML='Знижка '+G.disc[i]+'% на абонемент<br><span style="display:block;margin-top:8px;font-size:.78em;color:#f3c34f">Якщо ти ще не був у залі, перше тренування для тебе безкоштовне. Після нього можна скористатися знижкою</span>';
+ $('#mOrb').innerHTML='<img src="img/db.png" alt="" style="width:100%;height:100%;object-fit:contain">';$('#mGift').innerHTML='Знижка '+G.disc[i]+'% на абонемент<br><span style="display:block;margin-top:8px;font-size:.78em;color:#f3c34f">Якщо ти ще не був у залі, перше тренування для тебе безкоштовне. Після нього можна скористатися знижкою</span>';
  $('#agree').checked=false;$('#mMain').hidden=false;$('#mDone').hidden=true;$('#fName').value=G.name;$('#fPhone').value='';
  $('#modal').classList.add('show');
 }
