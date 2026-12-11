@@ -533,7 +533,7 @@ body.gopen .fab{display:none}
 <button class="btn" type="submit" id="fSend" style="margin-top:14px">Забрати подарунок</button>
 </form>
 </div>
-<div id="mDone" hidden><p class="s">Подарунок зафіксовано. Ще більше балів можна отримати за запрошення друзів та сторіс. Щоб отримати посилання для друзів, переходь у Telegram.</p><a class="btn" id="tgOpen" href="#" target="_blank" rel="noopener" style="margin-top:12px">Відкрити Telegram</a><p class="s" style="margin-top:14px">Або скопіюй посилання тут:</p><div class="opt" style="display:block"><div class="lnk"><input class="inp" id="lnk" readonly aria-label="Посилання для друзів"><button class="btn" id="copy" type="button">Копіювати</button></div></div><button class="btn ghost" id="mClose" style="margin-top:12px">Далі</button></div>
+<div id="mDone" hidden><p class="s">Подарунок зафіксовано. Ще більше балів можна отримати за сторіс. Переходь у Telegram: там описано, що має бути у сторіс, і куди надіслати посилання на неї.</p><a class="btn" id="tgOpen" href="#" target="_blank" rel="noopener" style="margin-top:12px">Відкрити Telegram</a><div class="opt" style="display:none"><div class="lnk"><input class="inp" id="lnk" readonly aria-label="Посилання для друзів"><button class="btn" id="copy" type="button">Копіювати</button></div></div><button class="btn ghost" id="mClose" style="margin-top:12px">Далі</button></div>
 </div></div>
 
 <style>
@@ -990,8 +990,7 @@ var SVG_FR='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height=
 var SVG_CUP='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#383225" stroke="#ffd36b" stroke-opacity=".7"/><path d="M20 14h24v14a12 12 0 0 1-24 0z" fill="#ffd36b"/><path d="M20 18h-7c0 8 3 12 8 13M44 18h7c0 8-3 12-8 13" fill="none" stroke="#ffd36b" stroke-width="3"/><rect x="29" y="38" width="6" height="8" fill="#ffd36b"/><rect x="22" y="46" width="20" height="6" rx="2" fill="#ffd36b"/></svg>';
 function balls(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'бал':(a>=2&&a<=4&&(b<10||b>=20)?'бали':'балів'))}
 
-function optsHtml(){return '<div class="opt">'+SVG_FR+'<div><b>1. Виклади сторіс</b><p>Позначка @physioplanet_sports.club і активне посилання на челендж. Надішли посилання на сторіс у бот і отримай ще спробу. Сторіс можна скільки завгодно.</p></div></div>'+
-  '<div class="opt">'+SVG_FR+'<div><b>2. Запрошуй друзів</b><p>Отримай ще один шанс, коли друг теж зареєструється і перейде в бота. Бали друга до твого рахунку не додаються.</p></div></div>'+
+function optsHtml(){return '<div class="opt">'+SVG_FR+'<div><b>1. Виклади сторіс</b><p>У сторіс має бути фото залу або скріншот твого результату, позначка @physioplanet_sports.club і активне посилання на челендж. Надішли посилання на сторіс у бот і отримай ще спробу.</p></div></div>'+
   '<div class="opt win">'+SVG_CUP+'<div><b>Щотижня є переможець</b><p>Його визначаємо за набраними балами, і він отримує 1 місяць у подарунок. Щотижня нові завдання.</p></div></div>'}
 function addrHtml(){return '<div class="addr"><b>Physio Planet Club</b><span>Луцьк, вул. 8 Березня, 8</span><a href="https://www.google.com/maps/search/?api=1&query=Physio%20Planet%20Club%2C%20%D0%B2%D1%83%D0%BB.%208%20%D0%91%D0%B5%D1%80%D0%B5%D0%B7%D0%BD%D1%8F%2C%208%2C%20%D0%9B%D1%83%D1%86%D1%8C%D0%BA" target="_blank" rel="noopener">Відкрити на карті</a></div>'}
 function ratingHtml(){return '<h3 class="sh3">Рейтинг, раунд '+(RI.n||3)+'</h3><div class="lb" id="lb"><div><span></span><span>Завантажуємо рейтинг...</span><span></span></div></div><div class="lbn">Оновлюється сам кожні 15 секунд.</div>'}
@@ -1077,11 +1076,11 @@ function openGift(i){
  $('#agree').checked=false;$('#mMain').hidden=false;$('#mDone').hidden=true;$('#fName').value=G.name;$('#fPhone').value='';
  $('#modal').classList.add('show');
 }
-function fixedBtns(){return '<a class="btn" id="tgb" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%">Відкрити Telegram</a><button class="btn ghost" id="cpb" type="button" style="width:100%;margin-top:8px">Копіювати посилання для друга</button>'}
+function fixedBtns(){return '<a class="btn" id="tgb" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%">Відкрити Telegram</a>'}
 function bindFixed(){var pl=lsGet('pp_play_'+RI.n)||{};var a=$('#tgb');if(a&&pl.tg)a.href=pl.tg;var c=$('#cpb');if(c)c.onclick=function(){var t=pl.lnk||'';if(!t){toast('Посилання з\'явиться після реєстрації');return}try{navigator.clipboard.writeText(t).then(function(){toast('Посилання скопійовано')},function(){toast('Не вдалось скопіювати')})}catch(e){toast('Не вдалось скопіювати')}}}
 function afterGift(){
  clr();
- screen(5,'Готово','Подарунок зафіксовано','Ще більше балів можна отримати за сторіс та запрошення друзів.',
+ screen(5,'Готово','Подарунок зафіксовано','Ще більше балів можна отримати за сторіс.',
   optsHtml()+ratingHtml()+addrHtml(),fixedBtns(),true);
  bindFixed();loadRating();
 }
