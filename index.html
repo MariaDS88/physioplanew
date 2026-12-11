@@ -25,6 +25,43 @@ section{position:relative;padding:76px 20px}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="tq">
+:root{--tq:#19c8c0;--tq2:#0b8f8a}
+input:not([type=checkbox]),.inp{background:#f7f3e8!important;color:#15130d!important;-webkit-text-fill-color:#15130d;border:2px solid var(--tq)!important;box-shadow:0 0 0 3px rgba(25,200,192,.28),0 0 20px rgba(25,200,192,.4);caret-color:#0b8f8a}
+input:not([type=checkbox])::placeholder{color:#7b766a;-webkit-text-fill-color:#7b766a}
+input:not([type=checkbox]):focus,.inp:focus{outline:none!important;border-color:var(--tq)!important;box-shadow:0 0 0 4px rgba(25,200,192,.5),0 0 26px rgba(25,200,192,.6)}
+input:-webkit-autofill{-webkit-text-fill-color:#15130d;-webkit-box-shadow:0 0 0 40px #f7f3e8 inset}
+label{color:#f2fbfa}
+.timer i{background:linear-gradient(90deg,var(--tq),var(--neon))!important}
+.rnd{border-left:4px solid var(--tq)}
+.win-note{border-color:var(--tq)!important;box-shadow:0 0 22px rgba(25,200,192,.18)}
+h3.rh,.sh3{border-bottom:2px solid var(--tq);padding-bottom:6px;display:inline-block}
+.opt{border-left:4px solid var(--tq)}
+.how .hc svg,.how .ci svg{color:var(--tq)}
+.how .hc i,.how .ci i{background:var(--tq)!important;color:#06201f!important}
+.chip b{color:var(--tq)}
+.hero .cta .btn{box-shadow:0 8px 26px -8px rgba(243,195,79,.6),0 0 0 3px rgba(25,200,192,.35)}
+.btn.ghost{border-color:var(--tq)!important;color:var(--tq)!important}
+.foot{border-top:2px solid var(--tq)}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.dk{aspect-ratio:3/4;padding:0;border:2px solid var(--tq);background:linear-gradient(145deg,#1b1a15,#0d4a47);color:#f3c34f;font:800 32px var(--display);cursor:pointer;touch-action:manipulation;transition:transform .38s;box-shadow:0 0 14px rgba(25,200,192,.3)}
+.dk.flip{transform:rotateY(90deg)}
+.dk.used{opacity:.25;box-shadow:none}
+.ph{margin-top:8px;height:min(31dvh,270px);border:2px solid var(--tq);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.rb{flex:0 0 calc(33.333% - 6px);padding:12px 0;overflow:hidden;white-space:nowrap;border:2px solid var(--line);background:rgba(30,27,20,.85);color:var(--ink);font:700 13px var(--body)!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer;touch-action:manipulation}
+.rb.ok{border-color:var(--ok);background:rgba(52,227,160,.22)}
+.rb.bad{border-color:var(--bad);background:rgba(255,90,110,.22)}
+.rb.dim{opacity:.4}
+.eyebrow.ey2{color:var(--tq)!important}
+.four{color:#fff}
+.strip svg{color:var(--tq)!important}
+.strip>div{border-color:rgba(25,200,192,.45)!important}
+.top{border-bottom:2px solid var(--tq)!important}
+.hero h1.mega{text-shadow:0 0 40px rgba(25,200,192,.25)}
+@media(max-height:700px){.ph{height:min(27dvh,230px)}.rb{padding:9px 4px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -297,12 +334,12 @@ body.gopen{overflow:hidden}
 </div>
 <p class="ps">На початку кожного раунду бали обнуляються, і рейтинг стартує заново. Тож почати можна будь-коли: у кожного тижня свій переможець.</p>
 <div class="win-note"><img class="gimg" src="img/gift.jpg" alt="Подарунок" loading="lazy"><div><b class="wt">Щотижня переможці!</b>Щотижня нові завдання. Переможець тижня визначається за набраними балами й отримує <b>1 місяць у подарунок</b>. А кожен учасник отримує свій подарунок.</div></div>
-<h3 class="rh">Як зараховуються бали друзів</h3>
+<h3 class="rh">Ще один шанс за друга</h3>
 <ol class="steps2">
 <li>Ти зіграв і отримав особисте посилання. Надсилаєш його другу.</li>
-<li>Друг відкриває посилання й бачить твій результат поруч зі своїм.</li>
-<li>Він реєструється в грі, і лише тоді його бали додаються до твого рахунку. А ти отримуєш ще одну спробу.</li>
-<li>Якщо друг не зареєструвався, його бали тобі не зараховуються, але одну спробу ти все одно отримуєш.</li>
+<li>Друг відкриває посилання, грає й бачить твій результат поруч зі своїм.</li>
+<li>Друг теж реєструється в грі й переходить у Telegram-бота.</li>
+<li>Лише після цього ти отримуєш ще одну спробу. Бали друга до твого рахунку не додаються.</li>
 </ol>
 <h3 class="rh">Ще спроби за сторіс</h3>
 <ol class="steps2">
@@ -311,7 +348,7 @@ body.gopen{overflow:hidden}
 <li>Є позначка і активне посилання: отримаєш ще одну спробу. Немає: нарахуємо 50 балів, а після виправленої сторіс буде ще спроба.</li>
 <li>Сторіс можна викладати скільки завгодно.</li>
 </ol>
-<p class="ps">З другого тижня ще одна спроба чекає в залі: скануй QR-код на рецепції. Працює один раз на людину. У перший тиждень QR-коду немає.</p>
+
 </div></section>
 
 
@@ -381,10 +418,10 @@ mark.fill{background:rgba(255,176,46,.22);color:#ffe0a3;padding:1px 6px;border-r
 <h4>5. Друзі й додаткові спроби</h4>
 <ol>
 <li>Після гри учасник отримує особисте посилання-виклик і може надіслати його друзям.</li>
-<li>Друг проходить ті самі вправи й бачить свій результат поруч із результатом запрошувача. Якщо він реєструється в грі (залишає ім'я та номер телефону, щоб зафіксувати свій подарунок), його бали додаються на рахунок того, хто запросив, а запрошувач отримує ще одну спробу.</li>
-<li>Якщо друг не зареєструвався, його бали на рахунок запрошувача не зараховуються. Запрошувач у такому разі отримує одну додаткову спробу.</li>
+<li>Друг проходить ті самі вправи й бачить свій результат поруч із результатом запрошувача. Бали друга на рахунок запрошувача не додаються.</li>
+<li>Запрошувач отримує одну додаткову спробу, коли друг також зареєструється в грі (залишить ім'я та номер телефону) і перейде в Telegram-бот.</li>
 <li>Один номер телефону зараховується один раз за раунд. Власні бали й бали «друзів» з однаковим номером не сумуються.</li>
-<li>Щотижня гра має нові завдання. Починаючи з другого раунду в залі розміщено QR-код (у перший тиждень QR-коду немає). Його сканування дає одну додаткову спробу. Бонус діє один раз на людину і не повторюється, скільки б разів її не сканували.</li>
+<li>Щотижня гра має нові завдання. Додаткову спробу також можна отримати за сторіс із позначкою @physioplanet_sports.club і активним посиланням на челендж: посилання на сторіс надсилається в Telegram-бот, організатор перевіряє його вручну. Якщо немає позначки або посилання, нараховується 50 балів, а після виправленої сторіс можна отримати ще одну спробу.</li>
 </ol>
 <h4>6. Подарунки</h4>
 <ul>
@@ -435,7 +472,7 @@ mark.fill{background:rgba(255,176,46,.22);color:#ffe0a3;padding:1px 6px;border-r
 <li>номер телефону, якщо ти залишаєш його для фіксації подарунка;</li>
 <li>дані Telegram, які передає бот: ідентифікатор і ім'я користувача;</li>
 <li>результати гри, бали, обраний подарунок, код запрошення;</li>
-<li>дата й час участі, а також факт сканування QR-коду в залі.</li>
+<li>дата й час участі.</li>
 </ul>
 <h4>3. Навіщо</h4>
 <p>Щоб провести акцію: нарахувати бали і спроби, вести таблицю лідерів, зафіксувати й видати подарунок, зв'язатися з переможцями та нагадати про подарунок. Підстава обробки: твоя згода.</p>
@@ -485,7 +522,7 @@ body.gopen .fab{display:none}
 <button class="btn" type="submit" id="fSend" style="margin-top:14px">Забрати подарунок</button>
 </form>
 </div>
-<div id="mDone" hidden><p class="s">Майже готово. Натисни кнопку, відкрий Telegram і запусти бота: він підтвердить твій подарунок і надішле код для адміністратора.</p><a class="btn" id="tgOpen" href="#" target="_blank" rel="noopener" style="margin-top:14px">Відкрити Telegram</a><p class="s" style="margin-top:16px">Твоє посилання для друзів. Скинь його, і їхні бали додадуться до твого рейтингу:</p><div class="opt" style="display:block"><div class="lnk"><input class="inp" id="lnk" readonly aria-label="Посилання для друзів"><button class="btn" id="copy" type="button">Копіювати</button></div></div><button class="btn ghost" id="mClose" style="margin-top:12px">Далі</button></div>
+<div id="mDone" hidden><p class="s">Майже готово. Натисни кнопку, відкрий Telegram і запусти бота: він підтвердить твій подарунок і надішле код для адміністратора. Ще більше балів можна отримати за сторіс та запрошення друзів, про це розповімо в боті.</p><a class="btn" id="tgOpen" href="#" target="_blank" rel="noopener" style="margin-top:14px">Відкрити Telegram</a><p class="s" style="margin-top:16px">Твоє посилання для друзів. Скинь його: ти отримаєш ще один шанс, коли друг теж зареєструється і перейде в бота. Бали друга до твого рахунку не додаються:</p><div class="opt" style="display:block"><div class="lnk"><input class="inp" id="lnk" readonly aria-label="Посилання для друзів"><button class="btn" id="copy" type="button">Копіювати</button></div></div><button class="btn ghost" id="mClose" style="margin-top:12px">Далі</button></div>
 </div></div>
 
 <style>
@@ -720,7 +757,7 @@ function ex1(){
 function ex2(){
  clr();
  var DB='<svg viewBox="0 0 64 32" aria-hidden="true"><rect x="2" y="9" width="7" height="14" rx="2"/><rect x="9" y="5" width="7" height="22" rx="2"/><rect x="16" y="14" width="32" height="4" rx="1.5"/><rect x="48" y="5" width="7" height="22" rx="2"/><rect x="55" y="9" width="7" height="14" rx="2"/></svg>';
- var BLUE='#2E8BFF',DEC=['#34E3A0','#f3c34f','#FF6B9D','#a78bfa','#f4f4f8','#ff8a1e','#22d3ee'],TOTAL=22,GOAL=10;
+ var BLUE='#2E8BFF',DEC=['#34E3A0','#f3c34f','#FF6B9D','#a78bfa','#f4f4f8','#ff8a1e','#22d3ee'],TOTAL=34,GOAL=10;
  var seq=[];for(var k=0;k<TOTAL;k++)seq.push(k<GOAL?1:0);seq=shuffle(seq);if(!seq[0]){var j=seq.indexOf(1);seq[j]=0;seq[0]=1}
  var si=0,res=0,caught=0,mist=0,sumF=0,live=[],ended=false;
  screen(2,'Вправа 2/4 · розвиваємо увагу','Злови синю гантельку','Натискай лише на синю гантельку. Інший колір - помилка.',
@@ -730,19 +767,19 @@ function ex2(){
  function place(f){
   var w=f.clientWidth,h=f.clientHeight,bw=84,bh=48,x=0,y=0;
   for(var n=0;n<25;n++){x=Math.random()*(w-bw-8)+4;y=Math.random()*(h-bh-8)+4;
-   var bad=live.some(function(o){return Math.abs(o.x-x)<bw+10&&Math.abs(o.y-y)<bh+10});if(!bad)break}
+   var bad=live.some(function(o){return Math.abs(o.x-x)<bw+4&&Math.abs(o.y-y)<bh+4});if(!bad)break}
   return [x,y]}
  function spawn(){
   if(ended||si>=TOTAL)return;
   var f=$('#cf');if(!f)return;
-  var tg=seq[si],life=Math.max(620,Math.round(1300-si*34)),pp=place(f);
+  var tg=seq[si],life=1250,pp=place(f);
   var b=document.createElement('button');b.type='button';b.className='cd';
   b.style.cssText='left:'+pp[0]+'px;top:'+pp[1]+'px;--c:'+(tg?BLUE:DEC[Math.floor(Math.random()*DEC.length)]);b.innerHTML=DB;b.setAttribute('aria-label','Гантелька');
   f.appendChild(b);
   var me={b:b,tg:tg,t:Date.now(),life:life,done:false,x:pp[0],y:pp[1]};live.push(me);si++;
   b.addEventListener('pointerdown',function(e){e.preventDefault();hit(me)});
   me.to=setTimeout(function(){drop(me,false)},life);timers.push(me.to);
-  var gap=Math.max(360,Math.round(900-si*26)+Math.random()*180);
+  var gap=340+Math.random()*140;
   var t=setTimeout(spawn,gap);timers.push(t);
  }
  function drop(me,byTap){
@@ -769,33 +806,38 @@ function ex2(){
 /* 3. Хто є хто */
 function ex3(){
  clr();
- var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
- var Q=[{who:'тренер',ok:PEOPLE[2],bad:PEOPLE[3]},{who:'реабілітолог',ok:PEOPLE[3],bad:PEOPLE[1]},{who:'майстер масажу',ok:PEOPLE[1],bad:PEOPLE[0]}];
- var N=3,i=0,ok=0,sumFrac=0,LIM=9000;
+ var ROLES=['Тренер','Реабілітолог','Остеопат','Масажист','Нутриціолог'];
+ var ANS={'Катя':'Тренер','Віка':'Тренер','Едуард':'Реабілітолог','Арсен':'Масажист'};
+ var P={};PEOPLE.forEach(function(p){P[p.name]=p});
+ var t1=Math.random()<.5?'Катя':'Віка',t2=t1==='Катя'?'Віка':'Катя';
+ var deck=shuffle(['Едуард','Арсен','Едуард','Арсен','Едуард','Арсен',t1,t2]);
+ var N=3,done=0,ok=0,sumFrac=0,LIM=12000,used={};
  function intro3(){
   screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Хто є хто','Перевір, чи знаєш нашу команду. Якщо ти ходиш до нас, швидко справишся. Якщо ні, спробуй інтуїцію.','','<button class="btn" id="go3" type="button" style="width:100%">Почати грати</button>');
-  $('#go3').onclick=round;
+  $('#go3').onclick=board;
  }
- function round(){
-  var q=Q[i],pair=shuffle([q.ok,q.bad]);
-  screen(3,'Розвиваємо інтуїцію · '+(i+1)+' з 3','Обери, хто на фото '+q.who,'',
-   '<div class="timer"><i id="tbar"></i></div><div class="pair" id="pair">'+pair.map(function(p,k){return '<button type="button" class="pc" data-k="'+k+'"><img src="'+p.img+'" alt="Фото людини з команди залу"><span class="pn">'+p.name+' · '+p.role.toLowerCase()+'</span></button>'}).join('')+'</div><div id="res"></div>','');
-  var t0=Date.now(),done=false;
-  var iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)answer(-1)},50);timers.push(iv);
-  var cards=[].slice.call(document.querySelectorAll('.pc'));
-  cards.forEach(function(b){b.onclick=function(){answer(+b.dataset.k)}});
-  function answer(k){
-   if(done)return;done=true;clearInterval(iv);var gd=document.querySelector('.gd');if(gd)gd.style.display='none';
-   var el=Date.now()-t0,good=k>=0&&pair[k]===q.ok;
+ function board(){
+  var cards=deck.map(function(n,k){return '<button type="button" class="dk'+(used[k]?' used':'')+'" data-k="'+k+'"'+(used[k]?' disabled':'')+' aria-label="Картка"><span>'+(used[k]?'':'?')+'</span></button>'}).join('');
+  screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Обери карту','Відкрий 3 карти з 8. Відкрито: '+done+' з '+N+'.','<div class="deck" id="deck">'+cards+'</div>','');
+  [].forEach.call(document.querySelectorAll('.dk'),function(b){b.onclick=function(){var k=+b.dataset.k;b.classList.add('flip');timers.push(setTimeout(function(){show(k)},380))}});
+ }
+ function show(k){
+  used[k]=1;var p=P[deck[k]],right=ANS[p.name];
+  screen(3,'Розвиваємо інтуїцію · '+(done+1)+' з '+N,'Хто це?','','<div class="timer"><i id="tbar"></i></div><div class="ph"><img src="'+p.img+'" alt="Фото людини з команди залу"></div><div class="roles" id="roles">'+ROLES.map(function(r){return '<button type="button" class="rb" data-r="'+r+'">'+r+'</button>'}).join('')+'</div><div id="res"></div>','');
+  var t0=Date.now(),fin=false;
+  var iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)answer('')},50);timers.push(iv);
+  var bs=[].slice.call(document.querySelectorAll('.rb'));
+  bs.forEach(function(b){b.onclick=function(){answer(b.dataset.r)}});
+  function answer(r){
+   if(fin)return;fin=true;clearInterval(iv);var gd=document.querySelector('.gd');if(gd)gd.style.display='none';
+   var el=Date.now()-t0,good=r===right;
    if(good){ok++;sumFrac+=Math.max(0,1-el/LIM)}
-   cards.forEach(function(b,n){b.classList.add('rev');b.disabled=true;if(pair[n]===q.ok)b.classList.add('ok');else{if(n===k)b.classList.add('bad');else b.classList.add('dim')}});
-   var head=good?'<div class="vd ok">Вірно!</div>':'<div class="vd no">'+(k<0?'Час вийшов.':'Не зовсім.')+'</div>';
-   var who=pair[0]===q.ok?'зліва':'справа';
-   $('#res').innerHTML='<div class="res">'+head+(good?'На фото <b>наш '+q.who+' '+q.ok.name+'</b>. ':'Наш '+q.who+' - це <b>'+q.ok.name+'</b> ('+who+'). ')+esc(q.ok.line)+'</div>';
+   bs.forEach(function(b){b.disabled=true;if(b.dataset.r===right)b.classList.add('ok');else if(b.dataset.r===r)b.classList.add('bad');else b.classList.add('dim')});
+   $('#res').innerHTML='<div class="res">'+(good?'<div class="vd ok">Вірно!</div>':'<div class="vd no">'+(r?'Не зовсім.':'Час вийшов.')+'</div>')+'Це <b>'+p.name+'</b>, наш '+right.toLowerCase()+'.</div>';
+   done++;
    $('#gf').innerHTML='<button class="btn" id="next" type="button" style="width:100%">Далі</button>';
    $('#gf').className='gfoot stick';
-   $('#next').onclick=function(){i++;if(i<N)round();else{var r={base:Math.round(ok*70/N),speed:Math.round(20*sumFrac/N),bonus:ok===N?10:0};G.res[2]=r;finale()}};
-   var nx=$('#res');if(nx&&nx.scrollIntoView)try{nx.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+   $('#next').onclick=function(){if(done<N)board();else{var rr={base:Math.round(ok*70/N),speed:Math.round(20*sumFrac/N),bonus:ok===N?10:0};G.res[2]=rr;finale()}};
   }
  }
  intro3();
@@ -935,8 +977,7 @@ var SVG_CUP='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height
 function balls(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'бал':(a>=2&&a<=4&&(b<10||b>=20)?'бали':'балів'))}
 
 function optsHtml(){return '<div class="opt">'+SVG_FR+'<div><b>1. Виклади сторіс</b><p>Позначка @physioplanet_sports.club і активне посилання на челендж. Надішли посилання на сторіс у бот і отримай ще спробу. Сторіс можна скільки завгодно.</p></div></div>'+
-  '<div class="opt">'+SVG_FR+'<div><b>2. Запрошуй друзів</b><p>За кожного запрошеного друга ти отримуєш ще одну спробу, а бали друга додаються до твого рахунку, коли він зареєструється.</p></div></div>'+
-  '<div class="opt">'+SVG_QR+'<div><b>3. QR-код у залі (з другого тижня)</b><p>Скануй QR-код на рецепції: ще одна спроба. Працює один раз на людину.</p></div></div>'+
+  '<div class="opt">'+SVG_FR+'<div><b>2. Запрошуй друзів</b><p>Отримай ще один шанс, коли друг теж зареєструється і перейде в бота. Бали друга до твого рахунку не додаються.</p></div></div>'+
   '<div class="opt win">'+SVG_CUP+'<div><b>Щотижня є переможець</b><p>Його визначаємо за набраними балами, і він отримує 1 місяць у подарунок. Щотижня нові завдання.</p></div></div>'}
 function addrHtml(){return '<div class="addr"><b>Physio Planet Club</b><span>Луцьк, вул. 8 Березня, 8</span><a href="https://www.google.com/maps/search/?api=1&query=Physio%20Planet%20Club%2C%20%D0%B2%D1%83%D0%BB.%208%20%D0%91%D0%B5%D1%80%D0%B5%D0%B7%D0%BD%D1%8F%2C%208%2C%20%D0%9B%D1%83%D1%86%D1%8C%D0%BA" target="_blank" rel="noopener">Відкрити на карті</a></div>'}
 function ratingHtml(){return '<h3 class="sh3">Рейтинг, раунд '+(RI.n||3)+'</h3><div class="lb" id="lb"><div><span></span><span>Завантажуємо рейтинг...</span><span></span></div></div><div class="lbn">Оновлюється сам кожні 15 секунд.</div>'}
@@ -954,7 +995,7 @@ function loadRating(){
 function lockScreen(){
  clr();var p=lsGet('pp_play_'+RI.n)||{};
  var pend=p.pend&&!p.fixed;
- screen(0,'Physio Planet Club',pend?'Подарунок ще не зафіксовано':'Твоя спроба вже використана',pend?'Ти вже зіграв: '+balls(p.score||0)+'. Щоб забрати подарунок і потрапити в рейтинг, залиш ім\'я та телефон.':'У кожного учасника одна спроба в раунді'+(p.score?'. Твій результат: '+balls(p.score)+'.':'.')+' Щоб зіграти ще, скануй QR-код на рецепції або запроси друга.',
+ screen(0,'Physio Planet Club',pend?'Подарунок ще не зафіксовано':'Твоя спроба вже використана',pend?'Ти вже зіграв: '+balls(p.score||0)+'. Щоб забрати подарунок і потрапити в рейтинг, залиш ім\'я та телефон.':'У кожного учасника одна спроба в раунді'+(p.score?'. Твій результат: '+balls(p.score)+'.':'.')+' Щоб зіграти ще, виклади сторіс із позначкою @physioplanet_sports.club або запроси друга.',
   (pend?'':'')+optsHtml()+ratingHtml()+addrHtml(),(pend?'<button class="btn" id="pg" type="button" style="width:100%">Забрати подарунок</button>':'')+'<button class="btn'+(pend?' ghost':'')+'" id="cl" type="button" style="width:100%">Закрити</button>',true);
  $('#cl').onclick=closeGame;loadRating();
  if(pend)$('#pg').onclick=function(){G.name=p.name||G.name;G.total=p.score||0;G.disc=p.pend.disc;G.picked=p.pend.picked;openGift(G.picked)};
@@ -983,12 +1024,15 @@ function fin(){
 /* скретч-картки */
 function foil(cv){
  var c=cv.getContext('2d'),w=cv.width,h=cv.height;
- var g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#faf5eb');g.addColorStop(.5,'#decea9');g.addColorStop(1,'#f1e9d5');c.fillStyle=g;c.fillRect(0,0,w,h);
- c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2;c.lineCap='round';
- [[44,40,16],[250,48,12],[40,176,13],[262,170,17],[150,22,9],[160,200,10]].forEach(function(s){for(var k=0;k<6;k++){var a=k*Math.PI/3;c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[0]+Math.cos(a)*s[2],s[1]+Math.sin(a)*s[2]);c.stroke()}});
- c.fillStyle='rgba(255,255,255,.5)';for(var i=0;i<26;i++){c.beginPath();c.arc(Math.random()*w,Math.random()*h,1+Math.random()*2.2,0,7);c.fill()}
- c.save();c.translate(w/2,h/2-8);c.lineWidth=2;c.strokeStyle='rgba(52,48,38,.6)';var gg=c.createLinearGradient(0,-26,0,32);gg.addColorStop(0,'#c5a760');gg.addColorStop(1,'#81682d');c.fillStyle=gg;c.fillRect(-38,-6,76,42);c.strokeRect(-38,-6,76,42);c.fillStyle='#dabe7e';c.fillRect(-43,-20,86,16);c.strokeRect(-43,-20,86,16);c.fillStyle='#f3c34f';c.fillRect(-6,-20,12,56);c.beginPath();c.ellipse(-13,-28,13,8,-.5,0,7);c.ellipse(13,-28,13,8,.5,0,7);c.fill();c.restore();
- c.fillStyle='#948562';c.font='700 26px Onest,sans-serif';c.textAlign='center';c.fillText('СТИРАЙ',w/2,h-18);
+ var g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#8d9096');g.addColorStop(.5,'#b9bcc2');g.addColorStop(1,'#7c7f85');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle='rgba(255,255,255,.18)';for(var i=0;i<30;i++){c.beginPath();c.arc(Math.random()*w,Math.random()*h,1+Math.random()*2,0,7);c.fill()}
+ c.save();c.translate(w/2,h/2-10);
+ function plate(x,hh,ww){var pg=c.createLinearGradient(0,-hh/2,0,hh/2);pg.addColorStop(0,'#5b5e64');pg.addColorStop(.45,'#3a3c40');pg.addColorStop(1,'#222427');c.fillStyle=pg;c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2;c.beginPath();c.rect(x,-hh/2,ww,hh);c.fill();c.stroke()}
+ var bg=c.createLinearGradient(0,-8,0,8);bg.addColorStop(0,'#e3e5e8');bg.addColorStop(1,'#80838a');c.fillStyle=bg;c.fillRect(-92,-8,184,16);
+ plate(-104,96,18);plate(-84,74,16);plate(86,96,18);plate(68,74,16);
+ c.fillStyle='#4b4e54';c.fillRect(-42,-11,84,22);c.fillStyle='rgba(255,255,255,.25)';for(var k=-38;k<40;k+=6)c.fillRect(k,-11,2,22);
+ c.restore();
+ c.fillStyle='#2f3135';c.font='700 24px Onest,sans-serif';c.textAlign='center';c.fillText('СТИРАЙ',w/2,h-16);
 }
 function scratch(){
  clr();
@@ -1015,7 +1059,7 @@ function tgLink(){
 }
 function openGift(i){
  var pl=lsGet('pp_play_'+RI.n)||{};pl.score=G.total;pl.name=G.name;if(!pl.fixed)pl.pend={disc:G.disc,picked:G.picked};lsSet('pp_play_'+RI.n,pl);
- $('#mOrb').innerHTML=db(i);$('#mGift').innerHTML='Знижка '+G.disc[i]+'% на абонемент<br><span style="display:block;margin-top:8px;font-size:.78em;color:#f3c34f">І для тебе перше тренування в залі безкоштовне</span>';
+ $('#mOrb').innerHTML=db(i);$('#mGift').innerHTML='Знижка '+G.disc[i]+'% на абонемент<br><span style="display:block;margin-top:8px;font-size:.78em;color:#f3c34f">А якщо ти ще не був у залі, перше тренування для тебе безкоштовне</span>';
  $('#agree').checked=false;$('#mMain').hidden=false;$('#mDone').hidden=true;$('#fName').value=G.name;$('#fPhone').value='';
  $('#modal').classList.add('show');
 }
