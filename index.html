@@ -60,6 +60,14 @@ h3.rh,.sh3{border-bottom:2px solid var(--tq);padding-bottom:6px;display:inline-b
 .strip>div{border-color:rgba(25,200,192,.45)!important}
 .top{border-bottom:2px solid var(--tq)!important}
 .hero h1.mega{text-shadow:0 0 40px rgba(25,200,192,.25)}
+.dk{position:relative;overflow:hidden}
+.dk.face{border-color:var(--tq);padding:0}
+.dk img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.dk.face:disabled{opacity:1}
+.dk:disabled:not(.face){opacity:.55}
+.dk .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:rgba(8,8,6,.78);color:#fff;font:600 11px var(--body);text-align:center;padding:4px}
+.dk .cap b{font:800 15px var(--display);color:#fff;letter-spacing:0}
+.deck{gap:8px}
 @media(max-height:700px){.ph{height:min(27dvh,230px)}.rb{padding:9px 4px}}
 </style>
 </head>
@@ -522,7 +530,7 @@ body.gopen .fab{display:none}
 <button class="btn" type="submit" id="fSend" style="margin-top:14px">Забрати подарунок</button>
 </form>
 </div>
-<div id="mDone" hidden><p class="s">Майже готово. Натисни кнопку, відкрий Telegram і запусти бота: він підтвердить твій подарунок і надішле код для адміністратора. Ще більше балів можна отримати за сторіс та запрошення друзів, про це розповімо в боті.</p><a class="btn" id="tgOpen" href="#" target="_blank" rel="noopener" style="margin-top:14px">Відкрити Telegram</a><p class="s" style="margin-top:16px">Твоє посилання для друзів. Скинь його: ти отримаєш ще один шанс, коли друг теж зареєструється і перейде в бота. Бали друга до твого рахунку не додаються:</p><div class="opt" style="display:block"><div class="lnk"><input class="inp" id="lnk" readonly aria-label="Посилання для друзів"><button class="btn" id="copy" type="button">Копіювати</button></div></div><button class="btn ghost" id="mClose" style="margin-top:12px">Далі</button></div>
+<div id="mDone" hidden><p class="s">Подарунок зафіксовано. Ще більше балів можна отримати за запрошення друзів та сторіс. Щоб отримати посилання для друзів, переходь у Telegram.</p><a class="btn" id="tgOpen" href="#" target="_blank" rel="noopener" style="margin-top:12px">Відкрити Telegram</a><p class="s" style="margin-top:14px">Або скопіюй посилання тут:</p><div class="opt" style="display:block"><div class="lnk"><input class="inp" id="lnk" readonly aria-label="Посилання для друзів"><button class="btn" id="copy" type="button">Копіювати</button></div></div><button class="btn ghost" id="mClose" style="margin-top:12px">Далі</button></div>
 </div></div>
 
 <style>
@@ -809,38 +817,42 @@ function ex3(){
  var ROLES=['Тренер','Реабілітолог','Остеопат','Масажист','Нутриціолог'];
  var ANS={'Катя':'Тренер','Віка':'Тренер','Едуард':'Реабілітолог','Арсен':'Масажист'};
  var P={};PEOPLE.forEach(function(p){P[p.name]=p});
- var t1=Math.random()<.5?'Катя':'Віка',t2=t1==='Катя'?'Віка':'Катя';
- var deck=shuffle(['Едуард','Арсен','Едуард','Арсен','Едуард','Арсен',t1,t2]);
- var N=3,done=0,ok=0,sumFrac=0,LIM=12000,used={};
- function intro3(){
-  screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Хто є хто','Перевір, чи знаєш нашу команду. Якщо ти ходиш до нас, швидко справишся. Якщо ні, спробуй інтуїцію.','','<button class="btn" id="go3" type="button" style="width:100%">Почати грати</button>');
-  $('#go3').onclick=board;
- }
+ var seq=shuffle(['Едуард','Арсен',Math.random()<.5?'Катя':'Віка']);
+ var N=3,done=0,ok=0,sumFrac=0,LIM=12000,st={};
  function board(){
-  var cards=deck.map(function(n,k){return '<button type="button" class="dk'+(used[k]?' used':'')+'" data-k="'+k+'"'+(used[k]?' disabled':'')+' aria-label="Картка"><span>'+(used[k]?'':'?')+'</span></button>'}).join('');
-  screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Обери карту','Відкрий 3 карти з 8. Відкрито: '+done+' з '+N+'.','<div class="deck" id="deck">'+cards+'</div>','');
-  [].forEach.call(document.querySelectorAll('.dk'),function(b){b.onclick=function(){var k=+b.dataset.k;b.classList.add('flip');timers.push(setTimeout(function(){show(k)},380))}});
+  var cards='';for(var k=0;k<8;k++){var q=st[k];cards+='<button type="button" class="dk'+(q?' face'+(q.rev?' rev':''):'')+'" data-k="'+k+'"'+(q?' disabled':'')+' aria-label="Картка">'+(q?'<img src="'+P[q.n].img+'" alt="Фото людини з команди залу">'+(q.rev?'<span class="cap"><b>'+q.n+'</b>'+q.role+'</span>':''):'<span>?</span>')+'</button>'}
+  screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Обери карту','Якщо ти знаєш нашу команду, легко справишся. Якщо ні, спробуй інтуїцію. Відкрий 3 карти з 8, відкрито: '+done+' з '+N+'.','<div class="deck" id="deck">'+cards+'</div><div id="qa"></div>','');
+  [].forEach.call(document.querySelectorAll('.dk'),function(b){b.onclick=function(){open(+b.dataset.k,b)}});
  }
- function show(k){
-  used[k]=1;var p=P[deck[k]],right=ANS[p.name];
-  screen(3,'Розвиваємо інтуїцію · '+(done+1)+' з '+N,'Хто це?','','<div class="timer"><i id="tbar"></i></div><div class="ph"><img src="'+p.img+'" alt="Фото людини з команди залу"></div><div class="roles" id="roles">'+ROLES.map(function(r){return '<button type="button" class="rb" data-r="'+r+'">'+r+'</button>'}).join('')+'</div><div id="res"></div>','');
+ function open(k,btn){
+  var nm=seq[done],p=P[nm],right=ANS[nm];st[k]={n:nm,role:right.toLowerCase()==='масажист'?'Масажист':right,rev:false};
+  [].forEach.call(document.querySelectorAll('.dk'),function(b){b.disabled=true});
+  btn.classList.add('flip');
+  timers.push(setTimeout(function(){
+   btn.innerHTML='<img src="'+p.img+'" alt="Фото людини з команди залу">';btn.classList.remove('flip');btn.classList.add('face');
+   $('#qa').innerHTML='<div class="timer"><i id="tbar"></i></div><div class="roles" id="roles">'+ROLES.map(function(r){return '<button type="button" class="rb" data-r="'+r+'">'+r+'</button>'}).join('')+'</div><div id="res"></div>';
+   ask(k,btn,right);
+  },380));
+ }
+ function ask(k,btn,right){
   var t0=Date.now(),fin=false;
   var iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)answer('')},50);timers.push(iv);
   var bs=[].slice.call(document.querySelectorAll('.rb'));
   bs.forEach(function(b){b.onclick=function(){answer(b.dataset.r)}});
   function answer(r){
-   if(fin)return;fin=true;clearInterval(iv);var gd=document.querySelector('.gd');if(gd)gd.style.display='none';
+   if(fin)return;fin=true;clearInterval(iv);
    var el=Date.now()-t0,good=r===right;
    if(good){ok++;sumFrac+=Math.max(0,1-el/LIM)}
    bs.forEach(function(b){b.disabled=true;if(b.dataset.r===right)b.classList.add('ok');else if(b.dataset.r===r)b.classList.add('bad');else b.classList.add('dim')});
-   $('#res').innerHTML='<div class="res">'+(good?'<div class="vd ok">Вірно!</div>':'<div class="vd no">'+(r?'Не зовсім.':'Час вийшов.')+'</div>')+'Це <b>'+p.name+'</b>, наш '+right.toLowerCase()+'.</div>';
+   st[k].rev=true;btn.classList.add('rev');btn.insertAdjacentHTML('beforeend','<span class="cap"><b>'+st[k].n+'</b>'+st[k].role+'</span>');
+   $('#res').innerHTML='<div class="res">'+(good?'<div class="vd ok">Вірно!</div>':'<div class="vd no">'+(r?'Не зовсім.':'Час вийшов.')+'</div>')+'</div>';
    done++;
    $('#gf').innerHTML='<button class="btn" id="next" type="button" style="width:100%">Далі</button>';
    $('#gf').className='gfoot stick';
    $('#next').onclick=function(){if(done<N)board();else{var rr={base:Math.round(ok*70/N),speed:Math.round(20*sumFrac/N),bonus:ok===N?10:0};G.res[2]=rr;finale()}};
   }
  }
- intro3();
+ board();
 }
 
 function finale(){
@@ -1059,7 +1071,7 @@ function tgLink(){
 }
 function openGift(i){
  var pl=lsGet('pp_play_'+RI.n)||{};pl.score=G.total;pl.name=G.name;if(!pl.fixed)pl.pend={disc:G.disc,picked:G.picked};lsSet('pp_play_'+RI.n,pl);
- $('#mOrb').innerHTML=db(i);$('#mGift').innerHTML='Знижка '+G.disc[i]+'% на абонемент<br><span style="display:block;margin-top:8px;font-size:.78em;color:#f3c34f">А якщо ти ще не був у залі, перше тренування для тебе безкоштовне</span>';
+ $('#mOrb').innerHTML=db(i);$('#mGift').innerHTML='Знижка '+G.disc[i]+'% на абонемент<br><span style="display:block;margin-top:8px;font-size:.78em;color:#f3c34f">Якщо ти ще не був у залі, перше тренування для тебе безкоштовне. Після нього можна скористатися знижкою</span>';
  $('#agree').checked=false;$('#mMain').hidden=false;$('#mDone').hidden=true;$('#fName').value=G.name;$('#fPhone').value='';
  $('#modal').classList.add('show');
 }
