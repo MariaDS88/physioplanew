@@ -464,6 +464,7 @@ body.gopen .fab{display:none}
 <div class="fab" id="fab"><button class="btn" type="button" data-play>Почати гру</button></div>
 <div class="toast" id="toast"></div>
 
+<div class="docv" id="docv" role="dialog" aria-modal="true" aria-labelledby="dvT"><div class="dvb"><div class="dvh"><b id="dvT"></b><button type="button" id="dvX" class="btn">Назад до форми</button></div><div class="dvbody" id="dvB"></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box"><button class="mx" id="mX" type="button" aria-label="Закрити">&times;</button>
 <div class="orb" id="mOrb"></div>
 <h3 id="mTitle">Твій подарунок</h3>
@@ -605,6 +606,14 @@ form{gap:6px;margin-top:8px}.inp{padding:10px 12px;font-size:18px}.agree{font-si
 *,*::before,*::after{border-radius:0!important}
 .pl,.pl::before,.pl::after{border-radius:50%!important}
 .gfoot #next{margin-left:auto}
+.docv{position:fixed;inset:0;z-index:2000;background:rgba(3,3,6,.94);display:none}
+.docv.show{display:block}
+.dvb{max-width:760px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:#0c0b08;border-left:1px solid rgba(243,195,79,.25);border-right:1px solid rgba(243,195,79,.25)}
+.dvh{flex:none;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(243,195,79,.3)}
+.dvh b{font-size:17px;line-height:1.25;color:#f3c34f}
+.dvh .btn{padding:10px 14px;font-size:15px;flex:none}
+.dvbody{flex:1;overflow:auto;padding:16px 16px 40px;font-size:17px;line-height:1.55;color:#e8e1d0;-webkit-overflow-scrolling:touch}
+.dvbody h4{color:#f3c34f;margin:16px 0 6px}
 </style>
 <div id="gbox" role="dialog" aria-modal="true" aria-label="Новорічний челендж"></div>
 <script>
@@ -1008,7 +1017,10 @@ function afterGift(){
   optsHtml()+ratingHtml()+addrHtml(),'<button class="btn" id="cl" type="button" style="width:100%">Закрити</button>',true);
  $('#cl').onclick=closeGame;loadRating();
 }
-[].forEach.call(document.querySelectorAll('[data-doc]'),function(a){a.addEventListener('click',function(e){e.preventDefault();$('#modal').classList.remove('show');closeGame();var d=document.getElementById(a.getAttribute('data-doc'));if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}})});
+[].forEach.call(document.querySelectorAll('[data-doc]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('data-doc'),d=document.getElementById(id);if(!d)return;
+ if(a.closest('#modal')||a.closest('#gbox')){var v=document.getElementById('docv');document.getElementById('dvT').textContent=d.querySelector('summary').textContent;var b=document.getElementById('dvB');b.innerHTML=d.querySelector('.dbody').innerHTML;b.scrollTop=0;v.classList.add('show');return}
+ $('#modal').classList.remove('show');closeGame();d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})})});
+(function(){var v=document.getElementById('docv'),x=document.getElementById('dvX');function cl(){v.classList.remove('show')}x.addEventListener('click',cl);v.addEventListener('click',function(e){if(e.target===v)cl()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&v.classList.contains('show')){cl();e.stopPropagation()}},true)})();
 $('#mClose').onclick=function(){$('#modal').classList.remove('show');afterGift()};
 $('#mX').onclick=function(){$('#modal').classList.remove('show');if(!$('#mDone').hidden)afterGift();else pendingScreen()};
 $('#lnk').onclick=function(){this.select()};
