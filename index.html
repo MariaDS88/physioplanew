@@ -671,7 +671,7 @@ function ex1(){
  var T=[rnd(550,800),rnd(850,1050),rnd(1100,1350)];
  var PL=[25,50,100,150,200,250],COL={25:'#8fd3ff',50:'#7fe0b0',100:'#ffd36b',150:'#ff9d6b',200:'#ff6b8a',250:'#b58cff'};
  var LIMIT=40,round=0,tot=0,solved=0,overs=0,over=false,st=[],t0=Date.now();
- screen(1,'Вправа 1/4','Штанга','',
+ screen(1,'Вправа 1/4 · розвиваємо пам\'ять','Штанга','',
   '<div class="timer"><i id="tbar"></i></div><div class="target" id="tg"></div><div class="bar" id="bar"></div><div class="big" id="tt">0 кг</div><div class="plates">'+PL.map(function(v){return '<button class="pl" data-v="'+v+'" type="button" style="--c:'+COL[v]+'"><small>кг</small><b>'+fmt(v/10)+'</b></button>'}).join('')+'</div><div class="msg" id="mg"></div>',
   '<button class="btn ghost" id="rst" type="button">Скинути</button>');
  function bar(){
@@ -707,7 +707,7 @@ function ex2(){
  var DEC=['#f3c34f','#2E8BFF','#FF6B9D'],TOTAL=14,GOLD=10;
  var seq=[];for(var k=0;k<TOTAL;k++)seq.push(k<GOLD?1:0);seq=shuffle(seq);if(!seq[0]){var j=seq.indexOf(1);seq[j]=0;seq[0]=1}
  var i=0,caught=0,mist=0,missed=0,sumF=0,cur=null;
- screen(2,'Вправа 2/4','Злови зелену гантельку','Натискай лише на зелену гантельку. Інший колір - помилка.',
+ screen(2,'Вправа 2/4 · розвиваємо увагу','Злови зелену гантельку','Натискай лише на зелену гантельку. Інший колір - помилка.',
   '<div class="timer"><i id="tbar" style="width:0"></i></div><div class="sim-st" id="ss"></div><div class="cf" id="cf"><button class="btn cfs" id="cfs" type="button">Тапни, щоб почати</button></div><div class="mut" id="mg" style="font-size:20px"></div>');
  function stat(){$('#ss').innerHTML='Спіймано: <b style="color:var(--cyan)">'+caught+'</b> з '+GOLD+(mist?' · помилок: '+mist:'')}
  function later(){i++;stat();$('#tbar').style.width=(i/TOTAL*100)+'%';var t=setTimeout(spawn,230+Math.random()*260);timers.push(t)}
@@ -748,9 +748,13 @@ function ex3(){
  var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
  var Q=[{who:'тренер',ok:PEOPLE[2],bad:PEOPLE[3]},{who:'реабілітолог',ok:PEOPLE[3],bad:PEOPLE[1]},{who:'майстер масажу',ok:PEOPLE[1],bad:PEOPLE[0]}];
  var N=3,i=0,ok=0,sumFrac=0,LIM=9000;
+ function intro3(){
+  screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Хто є хто','Перевір, чи знаєш нашу команду. Якщо ти ходиш до нас, швидко справишся. Якщо ні, спробуй інтуїцію.','','<button class="btn" id="go3" type="button" style="width:100%">Почати грати</button>');
+  $('#go3').onclick=round;
+ }
  function round(){
   var q=Q[i],pair=shuffle([q.ok,q.bad]);
-  screen(3,'Вправа 3/4 · питання '+(i+1)+' з 3','Обери, хто на фото '+q.who,'Якщо ти ходиш до нас, швидко справишся. Якщо ні, спробуй інтуїцію.',
+  screen(3,'Розвиваємо інтуїцію · '+(i+1)+' з 3','Обери, хто на фото '+q.who,'',
    '<div class="timer"><i id="tbar"></i></div><div class="pair" id="pair">'+pair.map(function(p,k){return '<button type="button" class="pc" data-k="'+k+'"><img src="'+p.img+'" alt="Фото людини з команди залу"><span class="pn">'+p.name+' · '+p.role.toLowerCase()+'</span></button>'}).join('')+'</div><div id="res"></div>','');
   var t0=Date.now(),done=false;
   var iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)answer(-1)},50);timers.push(iv);
@@ -770,7 +774,7 @@ function ex3(){
    var nx=$('#res');if(nx&&nx.scrollIntoView)try{nx.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
   }
  }
- round();
+ intro3();
 }
 
 function finale(){
@@ -783,7 +787,7 @@ function finale(){
 /* 4. Біг містом */
 function ex4(){
  clr();
- screen(4,'Вправа 4/4','Біг містом','',
+ screen(4,'Вправа 4/4 · розвиваємо реакцію','Біг містом','',
   '<div class="mm"><svg id="msv" viewBox="0 0 360 120" aria-hidden="true"><rect width="360" height="120" rx="14" fill="#221f18"/><g stroke="rgba(214,190,136,.16)" stroke-width="3" fill="none"><path d="M0 54H360M0 96H360M78 0V120M160 0V120M250 0V120M300 0V120"/><path d="M170 0L360 78" stroke-width="5"/></g><ellipse cx="150" cy="100" rx="42" ry="13" fill="rgba(52,227,160,.18)"/><path d="M0 113C60 103 120 122 180 112S300 104 360 113" fill="none" stroke="rgba(90,150,230,.55)" stroke-width="8"/><path id="mp" d="M34 70C60 70 86 38 118 38C160 38 176 84 214 84C256 84 286 40 322 40" fill="none" stroke="#f3c34f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><g id="mn"></g><circle id="md" r="8" fill="#e5b648" stroke="#ffffff" stroke-width="3"/></svg></div><canvas id="rc" class="runc" width="960" height="520" aria-label="Гра: спортсмен біжить містом"></canvas><div class="mut" id="rs" style="font-size:20px">Тапни по полю, щоб побігти</div>',
   '<button class="btn jb" id="jb" type="button">Стрибок</button>');
  var cv=$('#rc'),W=480,H=260,GY=206,PX=96,N=8,FIN=3700,TMIN=10,TMAX=16;
