@@ -60,14 +60,16 @@ h3.rh,.sh3{border-bottom:2px solid var(--tq);padding-bottom:6px;display:inline-b
 .strip>div{border-color:rgba(25,200,192,.45)!important}
 .top{border-bottom:2px solid var(--tq)!important}
 .hero h1.mega{text-shadow:0 0 40px rgba(25,200,192,.25)}
-.dk{position:relative;overflow:hidden}
-.dk.face{border-color:var(--tq);padding:0}
-.dk img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-.dk.face:disabled{opacity:1}
-.dk:disabled:not(.face){opacity:.55}
-.dk .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:rgba(8,8,6,.78);color:#fff;font:600 11px var(--body);text-align:center;padding:4px}
-.dk .cap b{font:800 15px var(--display);color:#fff;letter-spacing:0}
 .deck{gap:8px}
+.bigc{position:relative;margin:8px auto 0;height:min(46dvh,400px);aspect-ratio:3/4;max-width:100%;border:2px solid var(--tq);overflow:hidden;box-shadow:0 0 18px rgba(25,200,192,.35);animation:bigin .35s ease-out}
+@keyframes bigin{from{transform:rotateY(90deg)}to{transform:none}}
+.bigc img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.cap2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;background:rgba(8,8,6,.86);color:#fff;text-align:center}
+.cap2 .vd{font-size:20px;margin:0}
+.cap2 b{font:800 22px var(--display);letter-spacing:0}
+.cap2 i{font:700 13px var(--body);font-style:normal;color:#f3c34f}
+.cap2 span{font:500 12px/1.35 var(--body);color:#fff}
+@media(max-height:700px){.bigc{height:min(42dvh,330px)}}
 @media(max-height:700px){.ph{height:min(27dvh,230px)}.rb{padding:9px 4px}}
 </style>
 </head>
@@ -818,23 +820,17 @@ function ex3(){
  var ANS={'Катя':'Тренер','Віка':'Тренер','Едуард':'Реабілітолог','Арсен':'Масажист'};
  var P={};PEOPLE.forEach(function(p){P[p.name]=p});
  var seq=shuffle(['Едуард','Арсен',Math.random()<.5?'Катя':'Віка']);
- var N=3,done=0,ok=0,sumFrac=0,LIM=12000,st={};
+ var N=3,done=0,ok=0,sumFrac=0,LIM=12000;
  function board(){
-  var cards='';for(var k=0;k<8;k++){var q=st[k];cards+='<button type="button" class="dk'+(q?' face'+(q.rev?' rev':''):'')+'" data-k="'+k+'"'+(q?' disabled':'')+' aria-label="Картка">'+(q?'<img src="'+P[q.n].img+'" alt="Фото людини з команди залу">'+(q.rev?'<span class="cap"><b>'+q.n+'</b>'+q.role+'</span>':''):'<span>?</span>')+'</button>'}
-  screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Обери карту','Якщо ти знаєш нашу команду, легко справишся. Якщо ні, спробуй інтуїцію. Відкрий 3 карти з 8, відкрито: '+done+' з '+N+'.','<div class="deck" id="deck">'+cards+'</div><div id="qa"></div>','');
-  [].forEach.call(document.querySelectorAll('.dk'),function(b){b.onclick=function(){open(+b.dataset.k,b)}});
+  var cards='';for(var k=0;k<8;k++)cards+='<button type="button" class="dk" data-k="'+k+'" aria-label="Картка"><span>?</span></button>';
+  screen(3,'Вправа 3/4 · розвиваємо інтуїцію','Обери карту','Якщо ти знаєш нашу команду, легко справишся. Якщо ні, спробуй інтуїцію. Відкрий 3 карти з 8, відкрито: '+done+' з '+N+'.','<div class="deck" id="deck">'+cards+'</div>','');
+  [].forEach.call(document.querySelectorAll('.dk'),function(b){b.onclick=function(){
+   [].forEach.call(document.querySelectorAll('.dk'),function(x){x.disabled=true});
+   b.classList.add('flip');timers.push(setTimeout(show,380))}});
  }
- function open(k,btn){
-  var nm=seq[done],p=P[nm],right=ANS[nm];st[k]={n:nm,role:right.toLowerCase()==='масажист'?'Масажист':right,rev:false};
-  [].forEach.call(document.querySelectorAll('.dk'),function(b){b.disabled=true});
-  btn.classList.add('flip');
-  timers.push(setTimeout(function(){
-   btn.innerHTML='<img src="'+p.img+'" alt="Фото людини з команди залу">';btn.classList.remove('flip');btn.classList.add('face');
-   $('#qa').innerHTML='<div class="timer"><i id="tbar"></i></div><div class="roles" id="roles">'+ROLES.map(function(r){return '<button type="button" class="rb" data-r="'+r+'">'+r+'</button>'}).join('')+'</div><div id="res"></div>';
-   ask(k,btn,right);
-  },380));
- }
- function ask(k,btn,right){
+ function show(){
+  var nm=seq[done],p=P[nm],right=ANS[nm];
+  screen(3,'Розвиваємо інтуїцію · '+(done+1)+' з '+N,'Хто це?','','<div class="timer"><i id="tbar"></i></div><div class="bigc" id="bigc"><img src="'+p.img+'" alt="Фото людини з команди залу"></div><div class="roles" id="roles">'+ROLES.map(function(r){return '<button type="button" class="rb" data-r="'+r+'">'+r+'</button>'}).join('')+'</div>','');
   var t0=Date.now(),fin=false;
   var iv=setInterval(function(){var el=Date.now()-t0;$('#tbar').style.width=Math.max(0,100-el/LIM*100)+'%';if(el>=LIM)answer('')},50);timers.push(iv);
   var bs=[].slice.call(document.querySelectorAll('.rb'));
@@ -844,8 +840,8 @@ function ex3(){
    var el=Date.now()-t0,good=r===right;
    if(good){ok++;sumFrac+=Math.max(0,1-el/LIM)}
    bs.forEach(function(b){b.disabled=true;if(b.dataset.r===right)b.classList.add('ok');else if(b.dataset.r===r)b.classList.add('bad');else b.classList.add('dim')});
-   st[k].rev=true;btn.classList.add('rev');btn.insertAdjacentHTML('beforeend','<span class="cap"><b>'+st[k].n+'</b>'+st[k].role+'</span>');
-   $('#res').innerHTML='<div class="res">'+(good?'<div class="vd ok">Вірно!</div>':'<div class="vd no">'+(r?'Не зовсім.':'Час вийшов.')+'</div>')+'</div>';
+   $('#bigc').insertAdjacentHTML('beforeend','<div class="cap2"><div class="vd '+(good?'ok':'no')+'">'+(good?'Вірно!':(r?'Не зовсім.':'Час вийшов.'))+'</div><b>'+p.name+'</b><i>'+p.role+'</i><span>'+esc(p.line)+'</span></div>');
+   $('#bigc').classList.add('rev');
    done++;
    $('#gf').innerHTML='<button class="btn" id="next" type="button" style="width:100%">Далі</button>';
    $('#gf').className='gfoot stick';
@@ -1008,8 +1004,8 @@ function lockScreen(){
  clr();var p=lsGet('pp_play_'+RI.n)||{};
  var pend=p.pend&&!p.fixed;
  screen(0,'Physio Planet Club',pend?'Подарунок ще не зафіксовано':'Твоя спроба вже використана',pend?'Ти вже зіграв: '+balls(p.score||0)+'. Щоб забрати подарунок і потрапити в рейтинг, залиш ім\'я та телефон.':'У кожного учасника одна спроба в раунді'+(p.score?'. Твій результат: '+balls(p.score)+'.':'.')+' Щоб зіграти ще, виклади сторіс із позначкою @physioplanet_sports.club або запроси друга.',
-  (pend?'':'')+optsHtml()+ratingHtml()+addrHtml(),(pend?'<button class="btn" id="pg" type="button" style="width:100%">Забрати подарунок</button>':'')+'<button class="btn'+(pend?' ghost':'')+'" id="cl" type="button" style="width:100%">Закрити</button>',true);
- $('#cl').onclick=closeGame;loadRating();
+  (pend?'':'')+optsHtml()+ratingHtml()+addrHtml(),(pend?'<button class="btn" id="pg" type="button" style="width:100%">Забрати подарунок</button><button class="btn ghost" id="cl" type="button" style="width:100%;margin-top:8px">Закрити</button>':(p.fixed&&p.tg?fixedBtns():'<button class="btn" id="cl" type="button" style="width:100%">Закрити</button>')),true);
+ if($('#cl'))$('#cl').onclick=closeGame;if($('#tgb'))bindFixed();loadRating();
  if(pend)$('#pg').onclick=function(){G.name=p.name||G.name;G.total=p.score||0;G.disc=p.pend.disc;G.picked=p.pend.picked;openGift(G.picked)};
 }
 function pendingScreen(){
@@ -1075,11 +1071,13 @@ function openGift(i){
  $('#agree').checked=false;$('#mMain').hidden=false;$('#mDone').hidden=true;$('#fName').value=G.name;$('#fPhone').value='';
  $('#modal').classList.add('show');
 }
+function fixedBtns(){return '<a class="btn" id="tgb" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%">Відкрити Telegram</a><button class="btn ghost" id="cpb" type="button" style="width:100%;margin-top:8px">Копіювати посилання для друга</button>'}
+function bindFixed(){var pl=lsGet('pp_play_'+RI.n)||{};var a=$('#tgb');if(a&&pl.tg)a.href=pl.tg;var c=$('#cpb');if(c)c.onclick=function(){var t=pl.lnk||'';if(!t){toast('Посилання з\'явиться після реєстрації');return}try{navigator.clipboard.writeText(t).then(function(){toast('Посилання скопійовано')},function(){toast('Не вдалось скопіювати')})}catch(e){toast('Не вдалось скопіювати')}}}
 function afterGift(){
  clr();
- screen(5,'Готово','Подарунок зафіксовано','Ми зафіксували твій результат і подарунок. Хочеш ще більше балів? Виклади сторіс із позначкою @physioplanet_sports.club або запроси друга.',
-  optsHtml()+ratingHtml()+addrHtml(),'<button class="btn" id="cl" type="button" style="width:100%">Закрити</button>',true);
- $('#cl').onclick=closeGame;loadRating();
+ screen(5,'Готово','Подарунок зафіксовано','Ще більше балів можна отримати за сторіс та запрошення друзів.',
+  optsHtml()+ratingHtml()+addrHtml(),fixedBtns(),true);
+ bindFixed();loadRating();
 }
 [].forEach.call(document.querySelectorAll('[data-doc]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('data-doc'),d=document.getElementById(id);if(!d)return;
  if(a.closest('#modal')||a.closest('#gbox')){var v=document.getElementById('docv');document.getElementById('dvT').textContent=d.querySelector('summary').textContent;var b=document.getElementById('dvB');b.innerHTML=d.querySelector('.dbody').innerHTML;b.scrollTop=0;v.classList.add('show');return}
@@ -1097,7 +1095,7 @@ $('#form').addEventListener('submit',function(e){
  var rec={name:$('#fName').value.trim(),phone:ph,score:G.total,discount:G.disc[G.picked],round:RI.n,ref:ref,consent:true,created_at:new Date().toISOString()};
  var btn=$('#fSend');btn.disabled=true;btn.textContent='Надсилаємо...';
  var reset=function(){btn.disabled=false;btn.textContent='Забрати подарунок'};
- var done=function(code){var pl=lsGet('pp_play_'+RI.n)||{};pl.pend=null;pl.fixed=true;lsSet('pp_play_'+RI.n,pl);var L=location.origin+location.pathname+'?from='+encodeURIComponent(rec.name)+'&s='+G.total+'&ref='+encodeURIComponent(code||'');$('#lnk').value=L;$('#tgOpen').href='https://t.me/'+CONFIG.BOT+'?start=g_'+encodeURIComponent(code||'');$('#mMain').hidden=true;$('#mDone').hidden=false;reset()};
+ var done=function(code){var pl=lsGet('pp_play_'+RI.n)||{};var L=location.origin+location.pathname+'?from='+encodeURIComponent(rec.name)+'&s='+G.total+'&ref='+encodeURIComponent(code||'');var TG='https://t.me/'+CONFIG.BOT+'?start=g_'+encodeURIComponent(code||'');pl.pend=null;pl.fixed=true;pl.lnk=L;pl.tg=TG;lsSet('pp_play_'+RI.n,pl);$('#lnk').value=L;$('#tgOpen').href=TG;$('#mMain').hidden=true;$('#mDone').hidden=false;reset()};
  var save=function(){try{var a=JSON.parse(localStorage.getItem('pp_game')||'[]');a.push(rec);localStorage.setItem('pp_game',JSON.stringify(a))}catch(x){}};
  if(CONFIG.WEBHOOK_URL){
   fetch(CONFIG.WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})
