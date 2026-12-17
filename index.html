@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physio Planet Club · Новорічний челендж</title>
-<meta name="claude:search" content="Сайт спортивного клубу Physio Planet Club з новорічною грою. Відвідувач проходить чотири короткі вправи на пам'ять, увагу і реакцію: штанга, послідовність, хто є хто і біг справжньою картою міста до залу, потім обирає подарунок. Темний неоновий стиль, рейтинг у реальному часі, правила раундів, оферта і політика конфіденційності.">
+<meta name="claude:search" content="Сайт спортивного клубу Physio Planet Club з новорічною грою. Відвідувач проходить чотири короткі вправи на пам'ять, увагу і реакцію: штанга, послідовність, хто є хто і біг справжньою картою міста до залу, потім обирає подарунок. Темний неоновий стиль, рейтинг у реальному часі, правила двох розіграшів, оферта і політика конфіденційності.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Montserrat:wght@700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -205,7 +205,7 @@ section.hero .wrap{z-index:1}
 <div class="eyebrow">Рейтинг</div>
 <h2 id="rkT">Хто веде зараз</h2>
 <div class="lb" id="lbTop"><div><span></span><span>Завантажуємо рейтинг...</span><span></span></div></div>
-<div class="lbn">Рейтинг стартує за набраними балами й оновлюється сам. На початку кожного раунду бали обнуляються.</div>
+<div class="lbn">Рейтинг стартує за набраними балами й оновлюється сам. На початку другого розіграшу бали обнуляються.</div>
 </div></section>
 
 <style>
@@ -429,7 +429,7 @@ mark.fill{background:rgba(255,176,46,.22);color:#ffe0a3;padding:1px 6px;border-r
 <li>Після гри учасник отримує особисте посилання-виклик і може надіслати його друзям.</li>
 <li>Друг проходить ті самі вправи й бачить свій результат поруч із результатом запрошувача. Бали друга на рахунок запрошувача не додаються.</li>
 <li>Запрошувач отримує одну додаткову спробу, коли друг також зареєструється в грі (залишить ім'я та номер телефону) і перейде в Telegram-бот.</li>
-<li>Один номер телефону зараховується один раз за раунд. Власні бали й бали «друзів» з однаковим номером не сумуються.</li>
+<li>Один номер телефону зараховується один раз за розіграш. Власні бали й бали «друзів» з однаковим номером не сумуються.</li>
 <li>Додаткову спробу також можна отримати за сторіс із позначкою @physioplanet_sports.club і активним посиланням на челендж: посилання на сторіс надсилається в Telegram-бот, організатор перевіряє його вручну. Якщо немає позначки або посилання, нараховується 50 балів, а після виправленої сторіс можна отримати ще одну спробу.</li>
 </ol>
 <h4>6. Подарунки</h4>
@@ -1007,7 +1007,7 @@ function loadRating(){
 function lockScreen(){
  clr();var p=lsGet('pp_play_'+RI.n)||{};
  var pend=p.pend&&!p.fixed;
- screen(0,'Physio Planet Club',pend?'Подарунок ще не зафіксовано':'Твоя спроба вже використана',pend?'Ти вже зіграв: '+balls(p.score||0)+'. Щоб забрати подарунок і потрапити в рейтинг, залиш ім\'я та телефон.':'У кожного учасника одна спроба в раунді'+(p.score?'. Твій результат: '+balls(p.score)+'.':'.')+' Щоб зіграти ще, виклади сторіс із позначкою @physioplanet_sports.club або запроси друга.',
+ screen(0,'Physio Planet Club',pend?'Подарунок ще не зафіксовано':'Твоя спроба вже використана',pend?'Ти вже зіграв: '+balls(p.score||0)+'. Щоб забрати подарунок і потрапити в рейтинг, залиш ім\'я та телефон.':'У кожного учасника одна спроба в розіграші'+(p.score?'. Твій результат: '+balls(p.score)+'.':'.')+' Щоб зіграти ще, виклади сторіс із позначкою @physioplanet_sports.club або запроси друга.',
   (pend?'':'')+optsHtml()+ratingHtml()+addrHtml(),(pend?'<button class="btn" id="pg" type="button" style="width:100%">Забрати подарунок</button><button class="btn ghost" id="cl" type="button" style="width:100%;margin-top:8px">Закрити</button>':(p.fixed&&p.tg?fixedBtns():'<button class="btn" id="cl" type="button" style="width:100%">Закрити</button>')),true);
  if($('#cl'))$('#cl').onclick=closeGame;if($('#tgb'))bindFixed();loadRating();
  if(pend)$('#pg').onclick=function(){G.name=p.name||G.name;G.total=p.score||0;G.disc=p.pend.disc;G.picked=p.pend.picked;openGift(G.picked)};
